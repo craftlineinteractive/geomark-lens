@@ -56,6 +56,11 @@ if (want('stamps')) test('stamps: 7 templates x 5 data sets', async t => {
   for (const r of res) await t.test(r.name, () => assert.deepEqual(r.issues, []));
 });
 
+if (want('language')) test('language: Arabic mirrors the page and keeps coordinates left to right', async () => {
+  const r = await evaluate('language', 'light', 'rtl', "({ dir: getComputedStyle(document.body).direction, back: document.querySelector('[aria-label=Back]').getBoundingClientRect().left > innerWidth / 2, coords: getComputedStyle(document.querySelector('[data-coordinates]')).direction })");
+  assert.deepEqual(r, { dir: 'rtl', back: true, coords: 'ltr' });
+});
+
 if (want('camera')) {
   test('camera: the banner is at least 24 below every button and moves nothing', async () => {
     const at = "[...document.querySelectorAll('.dock button')].map(b => b.getBoundingClientRect().bottom)";

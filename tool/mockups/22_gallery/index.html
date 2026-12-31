@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Gallery</title>
+</head><body><script>
+const chips = `<div class="row" style="padding:0 16px 8px;gap:8px"><gl-chip label="Default"></gl-chip><gl-chip label="Site A" selected></gl-chip><gl-chip label="Site B"></gl-chip></div>`;
+const page = (bar, body, foot = '') => `<main class="screen"><gl-status></gl-status>${bar}${chips}<div class="scroll">${body}</div>${foot}</main>`;
+const grid = sel => `<div class="section" style="padding-top:4px">Today</div>${photoGrid(12, 4, { videos: [2, 9], sel })}<div class="section">29 December</div>${photoGrid(16, 4, { videos: [5], start: 3, sel: sel && [] })}`;
+definePage({ states: { default: () => page('<gl-app-bar title="Gallery" actions="grid:Columns,check:Select"></gl-app-bar>', grid()),
+  empty: () => page('<gl-app-bar title="Gallery" actions="grid:Columns"></gl-app-bar>', '<gl-empty icon="image" title="No photos here yet" body="Photos you take are saved in this folder. After reinstalling the app, open older photos from your phone\'s photo picker." action="Open camera"><gl-button kind="text" label="Open photo picker"></gl-button></gl-empty>'),
+  selecting: () => page('<gl-app-bar close title="3 selected" text="All"></gl-app-bar>', grid([0, 1, 5]), `<div class="bottomBar" style="display:flex;justify-content:space-around;padding:4px 8px 16px">${[['share', 'Share'], ['move', 'Move'], ['copy', 'Copy'], ['trash', 'Delete']].map(([i, l]) => `<button style="min-width:72px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12.5px;font-weight:500">${icon(i)}${l}</button>`).join('')}</div>`) } });
+</script>
+</body></html>

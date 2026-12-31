@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Build a date format</title>
+<style>.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 16px}.slots button{height:60px;border:1.5px solid var(--outline);border-radius:12px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;font-size:14px;line-height:1.25}.slots span{font-size:11px;font-weight:400;color:var(--textSecondary)}.slots .on{border-color:var(--primary)}.slots .none{border-style:dashed;color:var(--textSecondary)}.out{margin:8px 16px 0;padding:22px 16px;border-radius:16px;background:var(--proBg);text-align:center;font-size:19px;font-weight:600}</style></head><body><script>
+const s = [['Thu', 'Weekday'], ['comma', 'Mark'], ['space', 'Mark'], ['31', 'Day'], ['space', 'Mark'], ['Dec', 'Month'], ['space', 'Mark'], ['2026', 'Year'], ['space', 'Mark'], ['10', 'Hour'], [':', 'Mark'], ['30', 'Minute'], ['space', 'Mark'], ['AM', 'AM/PM'], null, null];
+definePage({ states: { default: () => `<main class="screen"><gl-status></gl-status><gl-app-bar title="Build a date format" actions="undo:Start again"></gl-app-bar><div class="out">Thu, 31 Dec 2026 10:30 AM</div><div class="scroll"><div class="section">Tap a box to change it</div><div class="slots">${s.map((x, i) => x ? `<button class="${i === 5 ? 'on' : ''}">${x[0]}<span>${x[1]}</span></button>` : `<button class="none" aria-label="Empty box">${icon('plus', 18)}</button>`).join('')}</div>
+<div class="section">Month</div><div class="card">${radios(['12', 'Dec', 'December'], 1)}</div></div><div class="bottomBar"><gl-button full label="Save format"></gl-button></div></main>` } });
+</script>
+</body></html>

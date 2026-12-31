@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Onboarding</title>
+<style>.hero{height:520px;margin:0 16px;border-radius:24px;overflow:hidden;position:relative;background:var(--surfaceAlt);display:grid;place-items:center}.hero .photoBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero > gl-stamp{position:absolute;inset-inline:12px;bottom:12px}.fan{width:100%;padding:0 18px}.fan gl-stamp+gl-stamp{margin-top:14px}.dots{display:flex;gap:8px;justify-content:center;padding:20px}.dots i{width:8px;height:8px;border-radius:4px;background:var(--outline)}.dots .on{width:26px;background:var(--primary)}h1.big{font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-.01em}</style></head><body><script>
+const p = (n, hero, title, body) => `<main class="screen"><gl-status></gl-status><div class="bar" style="justify-content:flex-end">${n < 2 ? '<gl-button kind="text" label="Skip"></gl-button>' : ''}</div><div class="hero" ${n === 0 ? 'data-photo' : ''}>${hero}</div><div class="dots">${[0, 1, 2].map(i => `<i class="${i === n ? 'on' : ''}"></i>`).join('')}</div><div class="pad grow"><h1 class="big">${title}</h1><p class="secondary" style="margin-top:8px">${body}</p></div><div class="pad"><gl-button full label="${n < 2 ? 'Next' : 'Get started'}"></gl-button></div></main>`;
+const phone = `<svg width="190" height="300" viewBox="0 0 190 300" fill="none" aria-hidden="true"><rect x="25" y="10" width="140" height="280" rx="24" fill="var(--surface)" stroke="var(--textPrimary)" stroke-width="4"/><g fill="var(--primary)"><rect x="42" y="44" width="50" height="50" rx="8"/><rect x="98" y="44" width="50" height="50" rx="8" opacity=".55"/><rect x="42" y="100" width="50" height="50" rx="8" opacity=".35"/><rect x="98" y="100" width="50" height="50" rx="8" opacity=".75"/></g><circle cx="95" cy="212" r="38" fill="var(--proBg)"/><path d="M80 210h30v22H80zM86 210v-9a9 9 0 0 1 18 0v9" stroke="var(--primary)" stroke-width="4" stroke-linejoin="round"/></svg>`;
+definePage({ states: {
+  default: () => p(0, '<img class="photoBg" alt="" src="../_shared/art/scene.svg"><gl-stamp></gl-stamp>', 'Every photo knows its place', 'Add the address, coordinates, time and weather as you take the photo.'),
+  page2: () => p(1, '<div class="fan"><gl-stamp template="clock"></gl-stamp><gl-stamp template="checkpoint"></gl-stamp><gl-stamp template="strip"></gl-stamp></div>', 'Pick a stamp that fits the job', 'Seven designs. Choose what each one shows.'),
+  page3: () => p(2, phone, 'Your photos stay on your phone', 'No account needed. You decide what to share.'),
+} });
+</script>
+</body></html>

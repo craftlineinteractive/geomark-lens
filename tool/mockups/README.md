@@ -9,7 +9,7 @@ node tool/mockups/_tools/check.mjs --only=camera,settings
 
 Needs Node 24 and Chrome. Nothing to install. Any page here also opens in a browser with a double click; add `?theme=dark&state=recording` for other versions.
 
-To change the look, edit `_shared/tokens.css` and render again. The font is Poppins, a stand-in for Manrope.
+To change the look, edit `_shared/tokens.css` and render again. The font is Manrope from Google Fonts, under the licence in `_shared/fonts/OFL.txt`. Scripts it lacks use the system fonts listed in `_shared/components.css`.
 
 ## Stamp layouts compared with the reference app
 

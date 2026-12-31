@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Setting options</title>
+</head><body><script>
+const v = { 'Language': 'English', 'App Theme': 'System', 'Photo Quality': 'High', 'Video Quality': 'FHD', 'Volume Button Action': 'Capture', 'Screen Tap Action': 'Focus' };
+const s = (t, list, on = 0) => `<main class="screen"><gl-status></gl-status><gl-app-bar title="Settings"></gl-app-bar><div class="scroll"><div class="section">General</div><div class="card">${Object.entries(v).map(([k, x]) => `<gl-row label="${k}" value="${x}" arrow></gl-row>`).join('')}</div></div><gl-ad format="banner"></gl-ad><gl-sheet title="${t}">${radios(list, on)}</gl-sheet></main>`;
+definePage({ states: { default: () => s('Photo Quality', [['High', 'Full size, largest files'], ['Medium', 'Good for sharing'], ['Low', 'Smallest files']]), theme: () => s('App Theme', [['System', 'Follows your phone'], 'Light', 'Dark']),
+  video_quality: () => s('Video Quality', [['UHD', '3840 x 2160'], ['FHD', '1920 x 1080'], ['HD', '1280 x 720'], ['SD', '720 x 480']], 1), volume_button: () => s('Volume Button Action', [['Capture', 'Takes a photo or starts a video'], ['Volume', 'Changes the sound level'], ['Zoom', 'Zooms in and out']]),
+  screen_tap: () => s('Screen Tap Action', [['Focus', 'Focuses where you tap'], ['Capture', 'Takes a photo']]), orientation: () => s('Stamp Orientation', [['Automatic', 'Turns with your phone'], 'Portrait', 'Landscape']) } });
+</script>
+</body></html>

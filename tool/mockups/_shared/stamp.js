@@ -1,6 +1,6 @@
 // The seven stamp layouts of the spec, section 5. All sample data is invented.
 (() => {
-  const base = { place: 'Harbour Yard, Sampleton', flag: true, address: '14 Quay Road, Sampleton, North Shire 10002, Exampleland', lat: '10.000000° N', long: '20.000000° E',
+  const base = { place: 'Harbour Yard, Sampleton', flag: true, address: '14 Quay Road, Sampleton, North Shire 10002, Exampleland', lat: '10.000000°', long: '20.000000°',
     clock: '10:30', half: 'AM', date: '31 Dec 2026', day: 'Thu', tz: 'GMT +01:00', temp: '24 °C', wind: 'Wind 12 km/h', humidity: 'Humidity 61%', note: 'Foundation check, block B', heading: '48° NE', facing: 'Facing north-east', map: true };
   const DATA = {
     full: base,
@@ -9,7 +9,7 @@
       address: 'Unit 1204, Fourth Floor, Consolidated Shipping and Logistics Building, 14 Upper Quay Road Extension, Eastern Breakwater Industrial Estate, Sampleton-on-the-Water, North Shire 10002, Republic of Exampleland',
       note: 'Second inspection of the foundation, drainage and temporary works for block B' },
     no_gps: { place: 'Finding location…', clock: '10:30', half: 'AM', date: '31 Dec 2026', tz: 'GMT +01:00', note: base.note, heading: base.heading },
-    offline: { place: '10.000000° N, 20.000000° E', numericPlace: true, clock: '10:30', half: 'AM', date: '31 Dec 2026', tz: 'GMT +01:00', heading: base.heading, note: base.note, map: 'offline' },
+    offline: { place: '10.000000°, 20.000000°', numericPlace: true, clock: '10:30', half: 'AM', date: '31 Dec 2026', tz: 'GMT +01:00', heading: base.heading, note: base.note, map: 'offline' },
     approximate: { ...base, address: 'Accurate to about 2 km', temp: '24 °C' },
   };
   const src = d => `../_shared/art/map_${d.map === 'offline' ? 'offline' : 'light'}.svg`;

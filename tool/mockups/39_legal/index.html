@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Legal</title>
+<style>.lg{padding:4px 16px 24px}.lg h2{font-size:17px;font-weight:600;margin:18px 0 6px}.draft{background:var(--proBg);border-radius:12px;padding:10px 14px;margin:4px 16px 12px;font-size:14px;font-weight:600}</style></head><body><script>
+const page = (t, body, off) => `<main class="screen"><gl-status></gl-status><gl-app-bar title="${t}"></gl-app-bar><p class="draft">Draft text, needs legal review</p>${off ? `<div class="row secondary small" style="padding:0 16px 8px">${icon('wifiOff', 18)}<span class="grow">You are offline. This is the copy saved in the app.</span></div>` : ''}<div class="scroll lg">${body.map(([h, p]) => `<h2>${h}</h2><p class="secondary">${p}</p>`).join('')}</div></main>`;
+const P = [['Your photos', 'Photos and videos stay on your phone. We do not receive them.'], ['Your location', 'Your location is used while the app is open to write the stamp. It is sent to our map, address and weather services to get those details.'], ['Ads', 'The free version and the Economical plan show ads from Google AdMob. You can change your ad privacy choices in Settings.'], ['No account', 'You do not need an account, and we do not keep a history of where you have been.'], ['Contact', 'Write to support@example.com with any question.']];
+const T = [['Using the app', 'You are responsible for the photos you take and share, and for having permission to take them.'], ['Accuracy', 'Location, address and weather can be wrong or late. Do not rely on a stamp as the only proof of where or when a photo was taken.'], ['Purchases', 'Economical and Premium are paid once and last for the life of the app. Google Play handles payment and refunds.'], ['Maps', 'Map pictures include data from OpenStreetMap contributors.']];
+definePage({ states: { default: () => page('Privacy Policy', P), terms: () => page('Terms of Use', T), offline: () => page('Privacy Policy', P, true) } });
+</script>
+</body></html>

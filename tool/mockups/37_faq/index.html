@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>FAQs</title>
+</head><body><script>
+const Q = ['Why is there no address on my photo?', 'Can I take photos without a connection?', 'How do I remove the app logo?', 'What is the difference between the two plans?', 'Where are my photos saved?', 'Why does video ask for the microphone?', 'How do I move my purchase to a new phone?'];
+const page = none => `<main class="screen"><gl-status></gl-status><gl-app-bar title="FAQs"></gl-app-bar><div class="pad" style="padding-bottom:8px"><gl-field label="Search" value="${none ? 'drone' : ''}" ${none ? 'focus' : ''}></gl-field></div><div style="padding:0 16px;display:flex;flex-wrap:wrap;gap:0 8px"><gl-chip label="All" selected></gl-chip><gl-chip label="Camera"></gl-chip><gl-chip label="Location"></gl-chip><gl-chip label="Plans"></gl-chip></div><div class="scroll" style="padding-top:8px">${none ? '<gl-empty icon="search" title="No answers for “drone”" body="Try another word, or send us your question." action="Email support"></gl-empty>' : `<div class="card">${Q.map(q => `<gl-row label="${q}" arrow></gl-row>`).join('')}</div>`}</div></main>`;
+definePage({ states: { default: () => page(false), no_results: () => page(true) } });
+</script>
+</body></html>

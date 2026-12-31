@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Permission setup</title>
+<style>.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 32px;text-align:center;align-items:center;gap:14px}.mid .art{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;background:var(--proBg);color:var(--primary)}.mid.off .art{background:var(--surfaceAlt);color:var(--danger)}h1.big{font-size:25px;line-height:1.25;font-weight:700}</style></head><body><script>
+const p = (step, ic, title, body, buttons, off) => `<main class="screen"><gl-status></gl-status><p class="center secondary small" style="padding-top:20px">Step ${step} of 2</p><div class="mid ${off ? 'off' : ''}"><div class="art">${icon(ic, 56)}</div><h1 class="big">${title}</h1><p class="secondary">${body}</p></div><div class="pad stack">${buttons.map((b, i) => `<gl-button full label="${b}" kind="${i ? 'text' : 'primary'}"></gl-button>`).join('')}</div></main>`;
+definePage({ states: {
+  default: () => p(1, 'camera', 'Turn on the camera', 'Geomark Lens needs the camera to take photos and videos.', ['Continue']),
+  location: () => p(2, 'pin', 'Add your location', 'Your location is printed on photos you take. It is used only while the app is open.', ['Continue', 'Not now']),
+  camera_denied: () => p(1, 'cameraOff', 'Camera is off', 'Geomark Lens needs the camera to take photos and videos.', ['Try again', 'Go to gallery'], 1),
+  location_denied: () => p(2, 'pinOff', 'Location is off', 'You can still take photos. Add a saved address or allow location later.', ['Continue', 'Try again'], 1),
+  blocked: () => p(1, 'lock', 'Camera is blocked', 'Your phone will not ask again. Allow the camera in the phone settings, then come back.', ['Open settings', 'Go to gallery'], 1),
+} });
+</script>
+</body></html>

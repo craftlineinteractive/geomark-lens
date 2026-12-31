@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>FAQ answer</title>
+<style>h1.big{font-size:23px;font-weight:700;padding:8px 16px 12px;line-height:1.3}.b{padding:0 16px 14px}</style></head><body><script>
+const page = ad => `<main class="screen"><gl-status></gl-status><gl-app-bar title="FAQs"></gl-app-bar><div class="scroll"><h1 class="big">Why is there no address on my photo?</h1><p class="b">The address needs a connection. Without one, the stamp still shows your coordinates, the date and the time.</p><p class="b">If you photograph the same place often, save its address first. A saved address works with no connection while you are inside its circle.</p><div class="pad"><gl-button full kind="secondary" label="Open saved addresses"></gl-button></div>${ad ? '<gl-ad format="native"></gl-ad>' : ''}</div></main>`;
+definePage({ states: { default: () => page(false), with_ad: () => page(true) } });
+</script>
+</body></html>

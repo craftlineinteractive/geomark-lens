@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Guide</title>
+<style>.step{display:flex;gap:14px;padding:12px 16px}.step b{width:32px;height:32px;border-radius:50%;background:var(--proBg);color:var(--primary);display:grid;place-items:center;font-weight:700;flex:none}h1.big{font-size:24px;font-weight:700;padding:8px 16px 4px;line-height:1.25}</style></head><body><script>
+const st = (n, t, d, x = '') => `<div class="step"><b>${n}</b><div class="grow"><span style="font-weight:600">${t}</span><p class="secondary">${d}</p>${x}</div></div>`;
+definePage({ states: { default: () => `<main class="screen"><gl-status></gl-status><gl-app-bar title="How to Use"></gl-app-bar><div class="scroll"><h1 class="big">Choose and edit a template</h1><p class="secondary" style="padding:0 16px 12px">Each template keeps its own settings.</p>${st(1, 'Open Template', 'On the camera, tap Template at the bottom right.')}${st(2, 'Pick a design', 'Tap a card. The camera uses it right away.', '<div class="previewPane" style="border-radius:16px;margin-top:10px" data-photo><gl-stamp template="clock" size="small"></gl-stamp></div>')}${st(3, 'Tap Edit', 'Turn details on or off. Tap a row to change how it looks.')}${st(4, 'Check the preview', 'The stamp at the top shows every change.')}<div class="pad" style="padding-top:12px"><gl-button full kind="secondary" label="Open Templates"></gl-button></div></div></main>` } });
+</script>
+</body></html>

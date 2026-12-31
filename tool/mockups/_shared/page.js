@@ -54,7 +54,7 @@
       r.selectNodeContents(n);
       let b = r.getBoundingClientRect();
       const box = el.getBoundingClientRect(), cs = getComputedStyle(el);
-      // Poppins has a tall font box. Measure the line instead, so tight headings do not count as overlapping.
+      // Some fonts have a tall font box. Measure the line instead, so tight headings do not count as overlapping.
       const lines = r.getClientRects(), spare = lines.length ? Math.max(0, (lines[0].height - parseFloat(cs.lineHeight) * (el.currentCSSZoom ?? 1)) / 2) : 0;
       b = new DOMRect(b.x, b.y + spare, b.width, b.height - 2 * spare);
       const clip = el.closest('.c1,.c2,.c3')?.getBoundingClientRect() ?? (cs.textOverflow === 'ellipsis' ? box : null);
@@ -89,10 +89,11 @@
       if (size < 10.5) issues.push(`text too small (${size}): "${t.text}"`);
     }
     overlaps(seen, issues);
+    overlaps([...document.querySelectorAll('gl-stamp')].map(s => ({ b: s.getBoundingClientRect(), text: `stamp ${s.getAttribute('template')}` })), issues);
     for (const b of document.querySelectorAll('button,[data-tap]')) {
       const r = b.getBoundingClientRect();
       if (r.width < 47.5 || r.height < 47.5) issues.push(`tap target ${r.width.toFixed(0)}x${r.height.toFixed(0)}: ${b.ariaLabel ?? b.textContent.trim().slice(0, 30)}`);
-      if (!b.closest('.scroll') && (r.top < 0 || r.left < 0 || r.bottom > innerHeight + 1 || r.right > innerWidth + 1)) issues.push(`control off screen: ${b.ariaLabel ?? b.textContent.trim().slice(0, 30)}`);
+      if (!b.closest('.scroll,.hscroll') && (r.top < 0 || r.left < 0 || r.bottom > innerHeight + 1 || r.right > innerWidth + 1)) issues.push(`control off screen: ${b.ariaLabel ?? b.textContent.trim().slice(0, 30)}`);
       if (!b.ariaLabel && !b.textContent.trim()) issues.push('button without a label');
     }
     return issues;

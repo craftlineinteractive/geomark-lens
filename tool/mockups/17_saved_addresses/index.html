@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Saved addresses</title>
+</head><body><script>
+const A = [['Harbour Yard', '14 Quay Road, Sampleton', '100 m'], ['Depot 2', '3 Mill Lane, Sampleton', '250 m'], ['North site gate', 'Ridge Way, Upper Sampleton', '50 m']];
+const page = (list, extra = '') => `<main class="screen"><gl-status></gl-status><gl-app-bar title="Address" actions="more:More"></gl-app-bar><div class="scroll"><div class="section">Detected now</div><div class="card"><gl-row icon="crosshair" label="Harbour Yard, Sampleton" note="14 Quay Road, North Shire 10002, Exampleland" radio="on"></gl-row></div><div class="section">Saved</div>${list ? `<div class="card">${A.map(a => `<gl-row icon="pin" label="${a[0]}" note="${a[1]}. Within ${a[2]}" radio=""></gl-row>`).join('')}</div><p class="secondary small" style="padding:12px 20px">A saved address can be used while you are inside its circle.</p>` : '<gl-empty style="margin-top:-24px" icon="pin" title="No saved addresses" body="Save places you photograph often, with the exact wording you want on the stamp."></gl-empty>'}</div><div class="pad" style="padding-bottom:12px"><gl-button full icon="plus" label="Add address"></gl-button></div><div style="padding-bottom:20px"><gl-ad format="native"></gl-ad></div>${extra}</main>`;
+definePage({ states: { default: () => page(true), empty: () => page(false), menu: () => page(true, `<div class="scrim" style="background:rgba(6,12,10,.3)"></div><div class="menu" style="top:80px;inset-inline-end:12px"><gl-row icon="download" label="Import"></gl-row><gl-row icon="share" label="Export"></gl-row><gl-row icon="help" label="Help"></gl-row></div>`) } });
+</script>
+</body></html>

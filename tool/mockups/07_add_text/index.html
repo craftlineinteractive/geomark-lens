@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+<link rel="stylesheet" href="../_shared/camera.css"><script src="../_shared/camera.js"></script>
+<title>Add text</title>
+<style>.typed{position:absolute;top:150px;inset-inline:24px;text-align:center;z-index:4;font-size:26px;font-weight:700}.typed span{background:#C8402A;color:#fff;border-radius:8px;padding:4px 12px}.tools{position:absolute;inset-inline:0;bottom:0;z-index:11;background:#18211E;border-radius:20px 20px 0 0;padding:4px 0 20px}.tools.up{bottom:236px;padding-bottom:8px;border-radius:20px 20px 0 0}.tabs{display:flex;justify-content:space-around}.tabs button{min-height:48px;padding:0 10px;font-size:14px;font-weight:500;color:#A3B3AB}.tabs .on{color:#4FC7A4;font-weight:600;box-shadow:inset 0 -3px #4FC7A4}.handle{position:absolute;top:150px;left:86px;width:240px;border:1.5px dashed #EEF3F0;border-radius:8px;padding:14px 8px;text-align:center;font-size:24px;font-weight:700;z-index:3}.handle span{background:#C8402A;color:#fff;border-radius:8px;padding:4px 10px}.h{position:absolute;width:48px;height:48px;display:grid;place-items:center}.h i{width:28px;height:28px;border-radius:50%;background:#EEF3F0;color:#14211C;display:grid;place-items:center}</style></head><body><script>
+const top_ = `<div class="scrim" style="z-index:2"></div><div style="position:absolute;top:28px;inset-inline:0;z-index:12;padding:4px;background:#000" class="row">${iconButton('close', 'Cancel')}<h2 class="grow center" style="font-size:17px;font-weight:600">Add text</h2>${iconButton('check', 'Done')}</div>`;
+const tools = (on, body, up) => `<section class="tools ${up ? 'up' : ''}"><div class="tabs">${['Colour', 'Background', 'Font', 'Style', 'Align'].map((t, i) => `<button class="${i === on ? 'on' : ''}">${t}</button>`).join('')}</div>${body}</section>`;
+const sw = on => `<div class="row" style="gap:4px;padding:10px 12px 0">${iconButton('palette', 'More colours')}${swatches(['#FFFFFF', '#14211C', '#C8402A', '#F2C94C', '#0B6E57', '#2F80A8'], on)}</div>`;
+definePage({ states: {
+  default: () => cameraScreen({ after: top_ + '<div class="typed" style="color:#A3B3AB">Type your text</div>' + tools(0, sw(0), true) + keyboard() }),
+  editing: () => cameraScreen({ after: top_ + '<div class="typed"><span>Crack in north wall</span></div>' + tools(1, sw(2), true) + keyboard() }),
+  placed: () => cameraScreen({ viewExtra: `<div class="handle"><span>North wall</span><button class="h" style="top:-25px;left:-25px" aria-label="Delete text"><i>${icon('close', 16)}</i></button><button class="h" style="bottom:-25px;right:-25px" aria-label="Resize text"><i>${icon('expand', 16)}</i></button></div>` }),
+} });
+</script>
+</body></html>

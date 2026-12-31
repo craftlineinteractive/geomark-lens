@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Email photo</title>
+</head><body><script>
+const f = (l, v) => `<gl-field label="${l}" value="${v}"></gl-field>`;
+const page = on => `<main class="screen"><gl-status></gl-status><gl-app-bar title="Email Photo" text="${on ? 'Save' : ''}"></gl-app-bar><div class="scroll"><div class="card" style="margin-top:8px"><gl-row label="Email after each photo" note="Opens your mail app with the photo attached. You press send." switch="${on ? 'on' : 'off'}"></gl-row></div>${on ? `<div class="pad stack" style="padding-top:20px">${f('To', 'office@example.com')}${f('CC (optional)', '')}${f('Subject', 'Site photo')}${f('Message', 'Photo from today\'s visit.')}</div>` : '<gl-empty icon="mail" title="Send photos as you work" body="Turn this on to set who gets your photos and what the message says."></gl-empty>'}</div></main>`;
+definePage({ states: { default: () => page(false), enabled: () => page(true) } });
+</script>
+</body></html>

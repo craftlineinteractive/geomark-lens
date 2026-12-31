@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Photo map</title>
+<style>.styles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}.styles button{text-align:center;font-weight:500;font-size:14px}.styles img{width:100%;height:92px;object-fit:cover;border-radius:12px;display:block;margin-bottom:6px;border:3px solid transparent}.styles .on img{border-color:var(--primary)}</style></head><body><script>
+const pin = (x, y, i, n) => `<button class="photoPin" aria-label="${n} photos" style="left:${x}%;top:${y}%;background-image:url(${photo(i)})">${n > 1 ? `<b>${n}</b>` : ''}</button>`;
+const m = (n, f, on, st = '') => `<button class="${on ? 'on' : ''}"><img alt="" src="../_shared/art/map_${f}.svg" style="${st}">${n}</button>`;
+const page = (o = {}) => `<main class="screen"><gl-status></gl-status><gl-app-bar title="Photo map" actions="layers:Map style"></gl-app-bar><div class="mapArea grow">${mapImg(o.offline ? 'offline' : themeMap())}${o.pins === false ? '' : pin(20, 24, 1, 12) + pin(58, 40, 0, 5) + pin(34, 62, 2, 1) + pin(68, 72, 4, 3)}${o.offline ? `<div class="toast" style="top:12px;bottom:auto">You are offline. Photos are shown without streets.</div>` : credit()}<button class="mapBtn" style="bottom:36px;inset-inline-end:16px" aria-label="My location">${icon('crosshair')}</button>${o.over ?? ''}</div><p class="small secondary center" style="padding:12px 16px 20px">${o.pins === false ? '0 photos' : '21 photos. 2 more have no location'}</p>${o.extra ?? ''}</main>`;
+definePage({ states: { default: () => page(), empty: () => page({ pins: false, over: '<div class="card" style="position:absolute;inset-inline:16px;top:26%;margin:0"><gl-empty icon="map" title="No photos on the map" body="Photos you take with location on appear here." action="Open camera"></gl-empty></div>' }), offline: () => page({ offline: true }),
+  map_style: () => page({ extra: `<gl-sheet title="Map style"><div class="styles">${m('Street', 'light', 1)}${m('Light', 'light', 0, 'filter:saturate(.15) brightness(1.05)')}${m('Dark', 'dark', 0)}${m('Classic', 'light', 0, 'filter:sepia(.45) saturate(1.5)')}</div></gl-sheet>` }) } });
+</script>
+</body></html>

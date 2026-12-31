@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Folders</title>
+</head><body><script>
+const F = [['Default', '24 items'], ['Site A', '86 items. New photos are saved here'], ['Site B', '12 items'], ['Deliveries', '7 items']];
+const page = (extra = '') => `<main class="screen"><gl-status></gl-status><gl-app-bar title="Save folder"></gl-app-bar><div class="scroll"><p class="secondary" style="padding:4px 16px 12px">New photos and videos go to the folder you choose.</p><div class="card">${F.map((f, i) => `<gl-row icon="folder" label="${f[0]}" note="${f[1]}" radio="${i === 1 ? 'on' : ''}"></gl-row>`).join('')}</div><div class="card" style="margin-top:12px"><gl-row icon="plus" label="New folder" pro></gl-row><gl-row icon="image" label="Open the gallery" arrow></gl-row></div></div><gl-ad format="banner"></gl-ad>${extra}</main>`;
+definePage({ states: { default: () => page(), new_folder: () => page(`<div class="scrim"></div><section class="sheet" style="bottom:236px;padding-bottom:16px"><h2>New folder</h2><div class="pad stack" style="padding-bottom:0"><gl-field focus label="Folder name" value="Site C / east" error="Leave out / \\ : * ? &quot; &lt; &gt; |"></gl-field><gl-button full disabled label="Create folder"></gl-button></div></section>${keyboard()}`), locked: () => page(plansSheet('Make your own folders', 'Keep each site or job in its own folder with Economical or Premium.')) } });
+</script>
+</body></html>

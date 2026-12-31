@@ -30,3 +30,18 @@
   def('gl-ad', ({ a }) => `<div class="ad ${a('format')}"><b>Ad</b></div>`);
   def('gl-field', ({ a, has }) => `<div class="field ${has('focus') ? 'focus' : ''} ${a('error') ? 'bad' : ''}" data-tap><label>${esc(a('label'))}</label>${a('value') ? esc(a('value')) : '<br>'}${has('focus') ? '<span style="border-inline-end:2px solid var(--primary);margin-inline-start:1px"></span>' : ''}</div>${a('error') ? `<p class="fieldError">${esc(a('error'))}</p>` : ''}`);
 })();
+(() => {
+  window.keyboard = () => `<div class="keyboard" data-decor aria-hidden="true">${['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map(r => `<div>${[...r].map(c => `<i>${c}</i>`).join('')}</div>`).join('')}<div><i class="mid">123</i><i class="wide">space</i><i class="mid">Done</i></div></div>`;
+  window.swatches = (list, on = 0) => list.map((c, i) => `<button class="swatchTap ${i === on ? 'on' : ''}" aria-label="Colour ${c}"><span class="swatch" style="background:${c}"></span></button>`).join('');
+  window.radios = (list, on = 0) => list.map((l, i) => { const [a, n] = [].concat(l); return `<gl-row label="${a}" ${n ? `note="${n}"` : ''} radio="${i === on ? 'on' : ''}"></gl-row>`; }).join('');
+  window.plansSheet = (title, body) => `<gl-sheet title="${title}"><p class="secondary" style="padding:0 20px 16px">${body}</p><div class="pad stack" style="padding-bottom:0"><gl-button full label="See the plans"></gl-button><gl-button full kind="text" label="Not now"></gl-button></div></gl-sheet>`;
+})();
+(() => {
+  const P = ['scene', 'p1', 'p3', 'p6', 'p4', 'p5', 'p2'];
+  window.photo = i => `../_shared/art/${P[i % P.length]}.svg`;
+  // sel: undefined for no selection mode, else a list of chosen positions.
+  window.photoGrid = (n, cols, { sel, videos = [], start = 0 } = {}) => `<div class="gridP" style="grid-template-columns:repeat(${cols},1fr)">${Array.from({ length: n }, (_, i) => `<button class="${sel?.includes(i) ? 'picked' : ''}" aria-label="${videos.includes(i) ? 'Video' : 'Photo'} ${i + 1}"><img alt="" src="${photo(i + start)}">${videos.includes(i) ? '<span class="len">00:42</span>' : ''}${sel ? `<span class="sel ${sel.includes(i) ? 'on' : ''}">${sel.includes(i) ? icon('check', 14) : ''}</span>` : ''}</button>`).join('')}</div>`;
+  window.credit = () => '<span class="credit ltr">© OpenStreetMap contributors · Geoapify</span>';
+  window.mapImg = (s = 'light') => `<img alt="Map" src="../_shared/art/map_${s}.svg">`;
+  window.themeMap = () => document.documentElement.dataset.theme;
+})();

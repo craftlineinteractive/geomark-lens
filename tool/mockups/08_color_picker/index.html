@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+<script src="../_shared/editor.js"></script>
+<title>Colour picker</title>
+<style>.sq{height:180px;border-radius:12px;margin:0 20px;position:relative;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,#00C48F)}.sq i,.bar2 i{position:absolute;width:24px;height:24px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #14211C}.bar2{height:18px;border-radius:9px;position:relative;margin:15px 20px}.bar2 i{top:-3px}</style></head><body><script>
+const picker = locked => `<gl-sheet title="Place name colour"><div class="sq"><i style="left:62%;top:22%"></i></div><div class="bar2" style="background:linear-gradient(to right,red,#ff0,#0f0,#0ff,#00f,#f0f,red)"><i style="left:44%"></i></div><div class="bar2" style="background:linear-gradient(to right,transparent,#4FC7A4),repeating-conic-gradient(#bbb 0 25%,#fff 0 50%) 0 0/12px 12px"><i style="right:0"></i></div>
+<div class="row pad" style="padding-bottom:4px"><gl-field class="grow" label="HEX" value="#4FC7A4"></gl-field><gl-field style="width:104px" label="Opacity" value="100%"></gl-field></div><div class="row" style="padding:4px 14px;gap:6px">${swatches(['#EEF3F0', '#4FC7A4', '#F2C94C', '#FF8A73', '#7FB8E6', '#14211C'], 1)}</div>
+${locked ? `<div class="proNote">${icon('lock', 20)}<span class="grow">Try any colour. Applying it needs Economical or Premium.</span></div>` : ''}<div class="actions2"><gl-button full kind="secondary" label="Reset"></gl-button><gl-button full label="${locked ? 'See the plans' : 'Apply'}"></gl-button></div></gl-sheet>`;
+definePage({ states: { default: () => editorScreen({ extra: picker(false) }), locked: () => editorScreen({ extra: picker(true) }) } });
+</script>
+</body></html>

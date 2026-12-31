@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Notes</title>
+</head><body><script>
+const list = ['Foundation check, block B', 'North wall, before repair', 'Delivery received, 40 bags', 'Drain cover missing'];
+const page = (body, extra = '') => `<main class="screen"><gl-status></gl-status><gl-app-bar title="Notes" actions="plus:Add note"></gl-app-bar><div class="card" style="margin-top:8px"><gl-row label="Ask before each photo" note="Choose or write a note as you take it" switch="off"></gl-row></div><div class="scroll">${body}</div><div style="padding:12px 0 20px"><gl-ad format="native"></gl-ad></div>${extra}</main>`;
+const rows = () => `<div class="section">Saved notes</div><div class="card">${list.map((n, i) => `<gl-row label="${n}" radio="${i ? '' : 'on'}"></gl-row>`).join('')}</div>`;
+definePage({ states: { default: () => page(rows()), empty: () => page('<gl-empty icon="edit" title="No notes yet" body="Save the words you use often, then add them to a stamp with one tap." action="Add a note"></gl-empty>'),
+  add: () => page(rows(), `<div class="scrim"></div><section class="sheet" style="bottom:236px;padding-bottom:16px"><h2>New note</h2><div class="pad stack" style="padding-bottom:0"><gl-field focus label="Note" value="Scaffold tag expired"></gl-field><gl-button full label="Save note"></gl-button></div></section>${keyboard()}`) } });
+</script>
+</body></html>

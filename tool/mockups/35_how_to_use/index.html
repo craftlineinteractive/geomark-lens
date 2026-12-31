@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>How to use</title>
+</head><body><script>
+const G = [['camera', 'Take a stamped photo'], ['layers', 'Choose and edit a template'], ['pin', 'Use a saved address'], ['video', 'Record with or without voice'], ['fileName', 'Name your files'], ['folder', 'Keep jobs in folders'], ['pdf', 'Make a photo report'], ['map', 'See photos on a map']];
+definePage({ states: { default: () => `<main class="screen"><gl-status></gl-status><gl-app-bar title="How to Use"></gl-app-bar><div class="scroll"><div class="card" style="margin-top:8px">${G.map(([i, t]) => `<gl-row icon="${i}" label="${t}" arrow></gl-row>`).join('')}</div></div><gl-ad format="banner"></gl-ad></main>` } });
+</script>
+</body></html>

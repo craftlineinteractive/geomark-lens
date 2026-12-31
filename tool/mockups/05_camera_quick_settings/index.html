@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+<link rel="stylesheet" href="../_shared/camera.css"><script src="../_shared/camera.js"></script>
+<title>Quick settings</title>
+<style>.panel{position:absolute;inset-inline:0;top:28px;z-index:11;background:#18211E;border-radius:0 0 24px 24px;padding:0 12px 16px}.panel h2{font-size:18px;font-weight:600}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g button{height:92px;border-radius:16px;background:#22302B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;text-align:center}.g .icon{margin-bottom:4px}.g button:last-child{grid-column:1/-1;height:60px;flex-direction:row;gap:12px;font-size:14px}.g button:last-child .icon{margin:0}.g b{font-weight:600;font-size:12.5px;color:#4FC7A4}.g .idle b{color:#A3B3AB}.g .fixed{background:none;border:1px solid #36463F}</style></head><body><script>
+const t = (ic, l, v, c = '') => `<button class="${c}">${icon(ic)}${l}<b>${v}</b></button>`;
+const panel = v => `<div class="scrim"></div><section class="panel"><div class="row" style="padding-inline-start:8px;height:56px"><h2 class="grow">Quick settings</h2>${iconButton('close', 'Close')}</div><div class="g">${[
+  v ? t('ratio', 'Ratio', '16:9 only', 'fixed idle') : t('ratio', 'Ratio', '4:3'), t('grid', 'Grid', '3x3'), t('timer', 'Timer', 'Off', 'idle'), t('focus', 'Focus', 'Auto'), t('mirror', 'Mirror', 'Off', 'idle'), t('sound', 'Sound', 'On'),
+  t('balance', 'White balance', 'Auto'), t('level', 'Level', 'Off', 'idle'), t('text', 'Add text', 'None', 'idle'), t(v ? 'micOff' : 'mic', 'Video voice', v ? 'Without voice' : 'With voice', v ? 'idle' : '')].join('')}</div>${v ? '<p class="secondary small" style="padding:12px 8px 0">Without voice, videos never use the microphone.</p>' : ''}</section>`;
+definePage({ states: { default: () => cameraScreen({ after: panel(false) }), video_mode: () => cameraScreen({ mode: 'video', after: panel(true) }) } });
+</script>
+</body></html>

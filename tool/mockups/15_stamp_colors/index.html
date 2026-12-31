@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Stamp colours</title>
+</head><body><script>
+const c = (n, v) => `<gl-row label="${n}" arrow><span class="swatch" style="width:28px;height:28px;background:${v}"></span></gl-row>`;
+const page = (extra = '') => `<main class="screen"><gl-status></gl-status><gl-app-bar title="Stamp colours" actions="undo:Reset colours"></gl-app-bar><div class="previewPane" data-photo><gl-stamp></gl-stamp></div><div class="scroll"><div class="section">Stamp</div><div class="card">${c('Background', '#0C1411')}${c('Line', '#4FC7A4')}</div><div class="section">Text</div><div class="card">${c('Place name', '#EEF3F0')}${c('Address', '#EEF3F0')}${c('Coordinates', '#EEF3F0')}${c('Date and time', '#EEF3F0')}${c('Weather', '#C9D6D0')}${c('Note', '#C9D6D0')}</div><div style="height:24px"></div></div><gl-ad format="banner"></gl-ad>${extra}</main>`;
+definePage({ states: { default: () => page(), locked: () => page(plansSheet('Use your own colours', 'Try any colour for free. Keeping it on your photos comes with Economical and Premium.')) } });
+</script>
+</body></html>
