@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>

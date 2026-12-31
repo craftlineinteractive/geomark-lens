@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+<title>Templates</title><style>.tpl{margin:0 16px 16px;background:var(--surface);border:1px solid var(--outline);border-radius:var(--rCard);overflow:hidden}.tpl.on{border:2px solid var(--primary)}.tpl .photo{padding:44px 12px 12px;background:url(../_shared/art/scene.svg) center 72%/cover}.tpl.edge .photo{padding-inline:0;padding-bottom:0}.tpl .meta{display:flex;align-items:center;gap:12px;padding:4px 8px 4px 16px;min-height:56px}.tpl h2{font-size:16px;font-weight:600}</style></head><body><script>
+const cards = (ad) => Object.entries(stampNames).map(([t, n], i) => `<article class="tpl ${i ? '' : 'on'} ${t === 'strip' ? 'edge' : ''}"><div class="photo mini" data-photo><gl-stamp template="${t}"></gl-stamp></div><div class="meta" data-tap><span class="tick ${i ? '' : 'on'}">${i ? '' : icon('check', 16)}</span><h2 class="grow">${n}</h2><gl-button kind="text" icon="edit" label="Edit"></gl-button></div></article>${ad && i === 2 ? '<div data-scroll-to="center" style="margin-bottom:16px"><gl-ad format="native"></gl-ad></div>' : ''}`).join('');
+const page = ad => `<main class="screen"><gl-status></gl-status><gl-app-bar title="Templates"></gl-app-bar><div class="scroll" style="padding-top:8px">${cards(ad)}</div></main>`;
+definePage({ states: { default: () => page(false), with_ad: () => page(true) } });
+</script></body></html>

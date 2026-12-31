@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+<title>Stamps</title><style>body{background:#6C6F78;padding:12px}h2{color:#fff;font-size:15px;margin:22px 0 8px;background:#14211C;padding:4px 10px}gl-stamp{margin-bottom:12px}</style></head><body><script>
+definePage({ states: { default: () => Object.entries(stampNames).map(([t, n]) => `<h2>${n}</h2>` + ['full','minimal','long','no_gps','offline'].map(d => `<gl-stamp template="${t}" data="${d}"></gl-stamp>`).join('')).join('') } });
+</script></body></html>

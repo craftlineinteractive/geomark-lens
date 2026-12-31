@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+<title>Components</title><style>.icons{display:grid;grid-template-columns:repeat(8,1fr);gap:14px;padding:16px;justify-items:center}.demo{height:330px;position:relative;margin-top:16px;overflow:hidden}</style></head><body><script>
+definePage({ states: { default: () => `
+<gl-status></gl-status><gl-app-bar title="Components" actions="search:Search,more:More"></gl-app-bar>
+<div class="section">Rows</div><div class="card"><gl-row label="Language" value="English" arrow></gl-row><gl-row label="Stamp colours" pro arrow></gl-row><gl-row label="QR code detection" note="Shows a card when a code is in view" switch="off"></gl-row><gl-row label="Show app logo" switch="on"></gl-row><gl-row label="Coordinates" check="locked" note="Always on" expand></gl-row><gl-row label="Date and time" check="on" expand></gl-row><gl-row label="Wind" check="" expand></gl-row><gl-row label="Light" radio="on"></gl-row><gl-row label="Delete" icon="trash" danger></gl-row></div>
+<div class="section">Buttons and chips</div><div class="pad stack"><gl-button label="Save address" full></gl-button><gl-button label="Try again" kind="secondary" full></gl-button><gl-button label="Not ready" full disabled></gl-button><gl-button label="Delete" kind="dangerKind" full></gl-button><gl-button label="Not now" kind="text"></gl-button><div><gl-chip label="Street" selected></gl-chip> <gl-chip label="Light"></gl-chip> <gl-chip label="Filter" icon="filter"></gl-chip></div></div>
+<div class="section">Fields</div><div class="pad stack"><gl-field label="Address name" value="Harbour Yard"></gl-field><gl-field label="Search" value="Quay" focus></gl-field><gl-field label="Email" value="sam@" error="Enter a full email address"></gl-field></div>
+<div class="section">Empty state</div><gl-empty icon="image" title="No photos here yet" body="Photos you take are saved in this folder." action="Open camera"></gl-empty>
+<div class="section">Ads</div><gl-ad format="native"></gl-ad><br><gl-ad format="banner"></gl-ad>
+<div class="demo"><gl-sheet title="App theme"><gl-row label="System" radio=""></gl-row><gl-row label="Light" radio="on"></gl-row><gl-row label="Dark" radio=""></gl-row></gl-sheet></div>
+<div class="demo"><gl-dialog title="Discard this report?" body="The photos stay in your gallery."><gl-button kind="text" label="Discard"></gl-button><gl-button kind="text" label="Keep editing"></gl-button></gl-dialog></div>
+<div class="section">Icons and mark</div><div class="icons">${iconNames.map(n => icon(n)).join('')}</div><div class="center" style="padding:16px;display:flex;justify-content:center">${mark(96)}</div>` } });
+</script></body></html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+<title>Settings</title><style>.plan{margin:8px 16px 4px;border-radius:var(--rCard);background:#0B6E57;color:#fff;padding:16px;display:flex;align-items:center;gap:14px;--markBlade:#0B6E57}.plan h2{font-size:18px;font-weight:600}.plan p{font-size:13.5px}.plan.own{background:var(--surface);color:var(--textPrimary);border:2px solid var(--primary);--markBlade:var(--surface)}</style></head><body><script>
+const group = (t, rows) => `<div class="section">${t}</div><div class="card">${rows.join('')}</div>`;
+const r = (label, value, x = '') => `<gl-row label="${label}" ${value ? `value="${value}"` : ''} ${x} arrow></gl-row>`;
+const sw = (label, on, note = '', x = '') => `<gl-row label="${label}" switch="${on ? 'on' : 'off'}" ${note ? `note="${note}"` : ''} ${x}></gl-row>`;
+const page = owned => `<main class="screen"><gl-status></gl-status><gl-app-bar title="Settings"></gl-app-bar><div class="scroll">
+${owned ? `<div class="plan own">${mark(40)}<div class="grow"><h2>Premium</h2><p class="secondary">Yours for life. No ads.</p></div>${icon('check')}</div>`
+        : `<button class="plan" style="width:calc(100% - 32px)">${mark(40, '#EEF3F0')}<span class="grow"><h2>Go Premium</h2><p>Two lifetime plans. Pay once.</p></span><span class="flipRtl">${icon('next')}</span></button>`}
+${group('General', [r('Language', 'English'), r('App Theme', 'System')])}
+${group('Camera', [r('Photo Quality', 'High'), r('Video Quality', 'FHD'), r('Volume Button Action', 'Capture'), r('Screen Tap Action', 'Focus'), sw('QR Code Detection', false)])}
+${group('Stamp', [r('Stamp Orientation', 'Automatic'), sw('Show App Logo', !owned, '', owned ? '' : 'pro'), sw('Show Camera Indicator', false, 'A dot shows when the camera is live')])}
+${group('Storage', [sw('Auto Save Original Photos', false, 'Keeps a copy without the stamp')])}
+${group('After capture', [r('Email Photo', 'Off'), r('Photo Report'), sw('Show Share mode', true), sw('Show Reports mode', true)])}
+${group('Help', [r('How to Use'), r('FAQs')])}
+${group('About', [r('Rate App'), r('Share App'), r('Privacy Policy'), r('Terms of Use'), r('Ad privacy choices'), r('Restore purchases')].concat('<gl-row label="App version" value="1.0.0"></gl-row>'))}
+<div style="height:24px"></div></div>${owned ? '' : '<gl-ad format="banner"></gl-ad>'}</main>`;
+definePage({ states: { default: () => page(false), premium_owner: () => page(true) } });
+</script></body></html>

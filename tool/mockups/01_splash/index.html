@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+<title>Splash</title><style>.splash{align-items:center;justify-content:center;gap:20px}.splash h1{font-size:30px;font-weight:700;letter-spacing:-.01em}.line{position:absolute;bottom:96px;width:120px;height:3px;border-radius:2px;background:var(--surfaceAlt);overflow:hidden}.line i{display:block;width:45%;height:100%;background:var(--primary)}.contour{position:absolute;inset:0;width:100%;height:100%;color:var(--outline);opacity:.7}</style></head><body><script>
+const rings = Array.from({ length: 9 }, (_, i) => `<path d="M206 ${430 - 70 - i * 46}C${330 + i * 40} ${350 - i * 40} ${320 + i * 44} ${520 + i * 34} 206 ${520 + i * 46}S${90 - i * 44} ${360 - i * 30} 206 ${430 - 70 - i * 46}z"/>`).join('');
+definePage({ states: { default: () => `<main class="screen splash"><svg class="contour" viewBox="0 0 412 915" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">${rings}</svg><div style="position:relative">${mark(104)}</div><h1 style="position:relative">Geomark Lens</h1><div class="line"><i></i></div></main>` } });
+</script></body></html>

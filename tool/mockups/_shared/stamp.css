@@ -1,0 +1,61 @@
+.st { position: relative; width: 100%; font-size: 11.5px; line-height: 1.42; color: #EEF3F0; --ink: rgba(12,20,17,.86); --soft: #C9D6D0; --accent: #4FC7A4; }
+.st .place { font-size: 15.5px; font-weight: 600; line-height: 1.28; }
+.st .c1, .st .c2, .st .c3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.st .c1 { -webkit-line-clamp: 1; } .st .c2 { -webkit-line-clamp: 2; } .st .c3 { -webkit-line-clamp: 3; }
+.st .num { font-weight: 500; direction: ltr; unicode-bidi: isolate; text-align: start; }
+.mini gl-stamp { zoom: .9; }
+.st .place.num { font-weight: 600; }
+.st .cols > div:empty { display: none; }
+.st .soft { color: var(--soft); }
+.st img { display: block; object-fit: cover; }
+.st .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 10.5px; color: var(--soft); }
+.st .logo { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: inherit; white-space: nowrap; margin-inline-start: auto; }
+.st .flag { display: inline-block; vertical-align: -1px; margin-inline-start: 5px; }
+.st .cols { display: flex; gap: 12px; } .st .cols > div { flex: 1; min-width: 0; }
+.st .qr { background: #fff; padding: 6px; border-radius: 8px; flex: none; }
+
+.surveyCard { background: var(--ink); border-radius: 16px; padding: 12px; }
+.surveyCard .main { display: flex; gap: 12px; align-items: flex-start; }
+.surveyCard img { width: 104px; height: 104px; border-radius: 12px; }
+.surveyCard .rule { height: 2px; width: 44px; background: var(--accent); margin: 5px 0 6px; }
+.surveyCard .foot { margin-top: 8px; }
+
+.clock { background: rgba(12,20,17,.82); border-radius: 16px; padding: 10px 16px 12px; }
+.clock .top { display: flex; align-items: center; justify-content: space-between; }
+.clock .time { font-size: 46px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+.clock .time small { font-size: 17px; font-weight: 600; letter-spacing: 0; margin-inline-start: 5px; color: var(--accent); }
+.clock .date { background: var(--accent); color: #06251C; font-weight: 600; font-size: 12px; border-radius: 99px; padding: 5px 12px; }
+
+.business { border-radius: 16px; overflow: hidden; background: rgba(246,247,244,.95); color: #14211C; --soft: #44534C; }
+.business .lines { padding: 10px 14px; }
+.business .brand { background: #0B6E57; color: #fff; padding: 9px 14px; display: flex; align-items: center; gap: 10px; }
+.business .brand .badge { width: 36px; height: 36px; border-radius: 10px; background: #fff; color: #0B6E57; display: grid; place-items: center; font-weight: 700; font-size: 15px; flex: none; }
+.business .brand b { font-size: 14px; font-weight: 600; display: block; line-height: 1.25; }
+
+.scan { background: var(--ink); border-radius: 16px; padding: 12px; }
+.scan .main { display: flex; gap: 14px; align-items: center; }
+.scan .foot { margin-top: 8px; }
+
+.strip { background: rgba(12,20,17,.88); padding: 10px 16px 8px; }
+.strip .main { display: flex; align-items: center; gap: 12px; }
+.strip img { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--accent); }
+.strip .place { font-size: 14px; }
+.strip .cols > div + div { border-inline-start: 1px solid rgba(238,243,240,.4); padding-inline-start: 12px; }
+.strip .cols > div:last-child { flex: .82; }
+.strip .foot { margin-top: 6px; }
+
+.checkpoint { color: #14211C; --soft: #44534C; }
+.checkpoint .tab { display: inline-flex; gap: 14px; align-items: baseline; background: #0B6E57; color: #fff; border-radius: 12px 12px 0 0; padding: 6px 16px 5px; margin-inline-start: 16px; font-size: 14px; font-weight: 600; vertical-align: bottom; }
+.checkpoint .tab span { font-size: 11.5px; font-weight: 500; }
+.checkpoint .body { background: rgba(246,247,244,.95); border-radius: 16px; padding: 12px; border-top: 3px solid #0B6E57; }
+.checkpoint .main { display: flex; gap: 12px; }
+.checkpoint img { width: 88px; height: 96px; border-radius: 10px; }
+.checkpoint .foot { margin-top: 8px; }
+
+.bearing { background: var(--ink); border-radius: 110px 110px 16px 16px; padding: 0 16px 12px; }
+.bearing .dial { position: relative; height: 96px; }
+.bearing .dial svg { position: absolute; inset-inline: 0; margin: auto; top: 8px; display: block; }
+.bearing .head { position: absolute; inset-inline: 0; bottom: 2px; text-align: center; }
+.bearing .head b { font-size: 24px; font-weight: 700; line-height: 1.1; display: block; }
+.bearing .place { text-align: center; margin: 6px 0; }
+.bearing .foot { margin-top: 8px; }

@@ -1,0 +1,17 @@
+/* Values from the design spec, section 2. */
+@font-face { font-family: "GL Sans"; font-weight: 400; src: url(fonts/Poppins-Regular.ttf); }
+@font-face { font-family: "GL Sans"; font-weight: 500; src: url(fonts/Poppins-Medium.ttf); }
+@font-face { font-family: "GL Sans"; font-weight: 600; src: url(fonts/Poppins-SemiBold.ttf); }
+@font-face { font-family: "GL Sans"; font-weight: 700; src: url(fonts/Poppins-Bold.ttf); }
+/* STAND-IN: the spec font is Manrope. Replace the four files above to switch. */
+:root { --fontName: "GL Sans"; --rCard: 16px; --rField: 12px; --rFull: 999px; }
+[data-theme="light"] {
+  --background: #F6F7F4; --surface: #FFFFFF; --surfaceAlt: #E9EDE8;
+  --textPrimary: #14211C; --textSecondary: #55645D;
+  --primary: #0B6E57; --onPrimary: #FFFFFF; --danger: #C8402A; --outline: #C9D2CC; --proBg: #DCEBE5;
+}
+[data-theme="dark"] {
+  --background: #0E1412; --surface: #18211E; --surfaceAlt: #22302B;
+  --textPrimary: #EEF3F0; --textSecondary: #A3B3AB;
+  --primary: #4FC7A4; --onPrimary: #06251C; --danger: #FF8A73; --outline: #36463F; --proBg: #1D3B34;
+}
