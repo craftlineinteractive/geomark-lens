@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Choose photos</title>
+</head><body><script>
+const page = sel => `<main class="screen"><gl-status></gl-status><gl-app-bar close title="${sel.length ? `${sel.length} of 25 chosen` : 'Choose photos'}"></gl-app-bar><div class="row hscroll" style="padding:0 16px 8px;gap:8px"><gl-chip label="All" selected></gl-chip><gl-chip label="Site A"></gl-chip><gl-chip label="Site B"></gl-chip><gl-chip icon="image" label="Phone"></gl-chip></div><div class="scroll"><div class="section" style="padding-top:4px">Today</div>${photoGrid(12, 4, { sel })}<div class="section">29 December</div>${photoGrid(12, 4, { sel: [], start: 3 })}</div><div class="bottomBar"><gl-button full ${sel.length ? '' : 'disabled'} label="${sel.length ? `Add ${sel.length} photos` : 'Add photos'}"></gl-button></div><gl-ad format="banner"></gl-ad></main>`;
+definePage({ states: { default: () => page([]), selected: () => page([0, 1, 2, 4]) } });
+</script>
+</body></html>

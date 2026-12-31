@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Report details</title>
+</head><body><script>
+const f = (l, v, on) => `<div class="row" style="padding:5px 16px"><gl-field class="grow" label="${l}" value="${v}"></gl-field><button class="iconBtn" aria-label="Show ${l}"><span class="switch ${on ? 'on' : ''}"></span></button></div>`;
+definePage({ states: { default: () => `<main class="screen"><gl-status></gl-status><gl-app-bar title="Report details" text="Save"></gl-app-bar><div class="scroll"><div class="card" style="margin:8px 16px"><gl-row label="Logo" note="Not set" arrow></gl-row><gl-row label="Date and time" note="Always on" check="locked"></gl-row></div>${f('Company or organisation', 'Northline Survey Co.', 1)}${f('Title', 'Site visit report', 1)}${f('Supervisor', '', 0)}${f('Report by', 'Sam Rivers', 0)}${f('Project', 'Harbour Yard, phase 2', 0)}${f('Remark', '', 0)}</div><div style="padding:12px 0 20px"><gl-ad format="native"></gl-ad></div></main>` } });
+</script>
+</body></html>

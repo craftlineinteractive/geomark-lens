@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Photo report</title>
+</head><body><script>
+const shot = (i, t) => `<div><img alt="Report photo" src="${photo(i)}"><button class="rm" aria-label="Remove photo"><i>${icon('close', 14)}</i></button><b style="font-weight:600">31 Dec 2026, ${t}</b><br><span class="soft">14 Quay Road, Sampleton</span><br><span class="ltr">10.000000°, 20.000000°</span></div>`;
+const head = '<div class="title"><b>Site visit report</b><span class="soft">Northline Survey Co. · 31 Dec 2026, 10:30 AM</span></div>';
+const page = (full, extra = '') => `<main class="screen"><gl-status></gl-status><gl-app-bar title="Photo report" actions="gear:Report details"></gl-app-bar><div class="scroll" style="padding-top:8px"><div class="paper">${head}${full ? `<div class="shots">${shot(0, '10:30 AM')}${shot(1, '10:34 AM')}${shot(2, '10:41 AM')}${shot(4, '10:52 AM')}</div>` : `<div style="height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;font-size:14px;color:#55645D"><span style="color:#0B6E57">${icon('image', 40)}</span>Add photos to build your report.<br>You can choose up to 25.</div>`}<div class="foot2"><span>Made with Geomark Lens</span><span>Page 1 of 1</span></div></div></div>
+<div class="bottomBar"><div class="row" style="margin-bottom:10px"><span class="grow secondary">${full ? '4' : '0'} of 25 photos</span><gl-button kind="secondary" icon="plus" label="Add photos"></gl-button></div><div class="row" style="gap:8px"><gl-button class="grow" full ${full ? '' : 'disabled'} label="Save PDF"></gl-button><gl-button class="grow" full kind="${full ? 'secondary' : 'primary'}" ${full ? '' : 'disabled'} label="Save image"></gl-button>${full ? iconButton('share', 'Share report') : ''}</div></div>${extra}</main>`;
+definePage({ states: { default: () => page(true), empty: () => page(false), discard: () => page(true, '<gl-dialog title="Discard this report?" body="The photos stay in your gallery."><gl-button kind="text" label="Discard"></gl-button><gl-button kind="text" label="Keep editing"></gl-button></gl-dialog>') } });
+</script>
+</body></html>

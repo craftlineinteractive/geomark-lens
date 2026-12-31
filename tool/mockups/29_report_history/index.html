@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Finished reports</title>
+</head><body><script>
+const R = [['pdf', 'Site visit report', 'PDF, 4 photos. 31 Dec 2026'], ['route', 'Pole survey, Ridge Way', 'KMZ, 18 photos. 29 Dec 2026'], ['compare', 'North wall repair', 'PDF, 2 groups. 22 Dec 2026']];
+const page = full => `<main class="screen"><gl-status></gl-status><gl-app-bar title="Finished reports"></gl-app-bar><div class="scroll">${full ? `<div class="card" style="margin-top:8px">${R.map(([i, t, d]) => `<gl-row icon="${i}" label="${t}" note="${d}"><span class="secondary">${icon('more', 20)}</span></gl-row>`).join('')}</div>` : '<gl-empty icon="pdf" title="No reports yet" body="Reports you save are listed here, ready to open or share again." action="Make a report"></gl-empty>'}</div><div style="padding:12px 0 20px"><gl-ad format="native"></gl-ad></div></main>`;
+definePage({ states: { default: () => page(true), empty: () => page(false) } });
+</script>
+</body></html>

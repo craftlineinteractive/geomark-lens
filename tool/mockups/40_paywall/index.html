@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Paywall</title>
+<style>.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}.plan2{border:2px solid var(--outline);border-radius:18px;background:var(--surface);padding:14px;position:relative;min-height:148px;display:flex;flex-direction:column}.plan2.on{border-color:var(--primary);background:var(--proBg)}.plan2 .tick{position:absolute;top:12px;inset-inline-end:12px}.plan2 b{font-weight:600;font-size:15.5px}.plan2 .price{font-size:27px;font-weight:700;margin-top:10px;line-height:1.2}.plan2 .ads{font-size:13.5px;font-weight:500;margin-top:auto;padding-top:8px}.tbl{margin:16px 16px 0;border-top:1px solid var(--outline)}.tbl div{display:grid;grid-template-columns:1fr 84px 84px;align-items:center;min-height:42px;border-bottom:1px solid var(--outline);font-size:14px}.tbl span+span{text-align:center;justify-self:center}.tbl .h{font-size:12.5px;font-weight:600;color:var(--textSecondary)}.yes{color:var(--primary)}.no{color:var(--textSecondary);font-size:13px}h1.big{font-size:26px;font-weight:700;line-height:1.2;padding:0 16px 4px}.one{margin:0 16px;border:2px solid var(--primary);border-radius:18px;background:var(--proBg);padding:18px}</style></head><body><script>
+// Prices here stand for the text the store returns. The app never writes its own price.
+const PRICE = { economical: '₹999', premium: '₹1,299', upgrade: '₹300' };
+const plan = (id, name, ads, on, price) => `<button class="plan2 ${on ? 'on' : ''}"><b>${name}</b><span class="tick ${on ? 'on' : ''}">${on ? icon('check', 16) : ''}</span><span class="price">${price ?? PRICE[id]}</span><span class="secondary small">once</span><span class="ads">${ads}</span></button>`;
+const tick = `<span class="yes">${icon('check', 20)}</span>`;
+const table = `<div class="tbl"><div class="h"><span>What you get</span><span>Economical</span><span>Premium</span></div>${['Remove the app logo', 'Your own stamp colours', 'Custom file names', 'New folders'].map(r => `<div><span>${r}</span>${tick}${tick}</div>`).join('')}<div><span style="font-weight:600">No ads</span><span class="no">Ads stay</span>${tick}</div></div>`;
+const shell = (title, sub, body, foot) => `<main class="screen"><gl-status></gl-status><gl-app-bar close title=""></gl-app-bar><div class="scroll"><h1 class="big">${title}</h1><p class="secondary" style="padding:0 16px 16px">${sub}</p>${body}</div><div class="bottomBar">${foot}<gl-button full kind="text" label="Restore purchases"></gl-button><p class="secondary small center">Google Play handles the payment.</p></div></main>`;
+const buy = on => shell('One payment.<br>Yours for life.', 'No subscription. Every template and language is already free.', `<div class="plans">${plan('economical', 'Economical', 'Ads stay', on === 'economical')}${plan('premium', 'Premium', 'No ads', on === 'premium')}</div>${table}`, `<gl-button full label="Buy ${on === 'premium' ? 'Premium' : 'Economical'} for ${PRICE[on]}"></gl-button>`);
+const note = (ic, t, d) => `<div class="proNote" style="margin:0 16px 14px">${icon(ic)}<span class="grow"><b style="font-weight:600">${t}</b><br>${d}</span></div>`;
+const list = rows => `<div class="card" style="margin-top:16px">${rows.map(r => `<div class="row" style="padding:13px 16px">${`<span class="yes">${icon('check', 20)}</span>`}<span class="grow">${r}</span></div>`).join('')}</div>`;
+const ECO = ['Remove the app logo', 'Your own stamp colours', 'Custom file names', 'New folders'];
+definePage({ states: {
+  default: () => buy('premium'), economical: () => buy('economical'),
+  owned_economical: () => shell('You have Economical', 'Yours for life on this Google account.', note('info', 'Ads stay on this plan', 'The no-ads upgrade is not available right now. Please check again later.') + list(ECO), ''),
+  economical_upgrade: () => shell('Remove the ads', 'You already have every premium feature with Economical.', `<div class="one"><b style="font-weight:600;font-size:17px">Upgrade to Premium</b><div style="font-size:32px;font-weight:700;line-height:1.3">${PRICE.upgrade}</div><span class="secondary">Pay the difference once. No more ads.</span></div>${list(ECO)}`, `<gl-button full label="Upgrade for ${PRICE.upgrade}"></gl-button>`),
+  owned_premium: () => shell('You have Premium', 'Yours for life on this Google account. Thank you.', list([...ECO, 'No ads']), ''),
+  pending: () => shell('Payment is on its way', 'Your bank or payment app has not finished yet.', note('timer', 'Premium is waiting', 'It turns on by itself when the payment is complete. You can close this page.') + table, '<gl-button full disabled label="Waiting for payment"></gl-button>'),
+  store_error: () => shell('One payment.<br>Yours for life.', 'No subscription. Every template and language is already free.', note('wifiOff', 'Prices are not available right now', 'Check your connection, then try again.') + table, '<gl-button full label="Retry"></gl-button>'),
+} });
+</script>
+</body></html>

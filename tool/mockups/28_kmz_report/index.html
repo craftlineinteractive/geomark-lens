@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>KMZ report</title>
+</head><body><script>
+const page = sel => `<main class="screen"><gl-status></gl-status><gl-app-bar title="KMZ report" actions="history:Finished reports"></gl-app-bar><div class="card"><gl-row label="Join photos with a line" note="Shows your route in the order you took them" switch="${sel.length ? 'on' : 'off'}"></gl-row></div><div class="scroll"><div class="section">Today</div>${photoGrid(12, 4, { sel })}<p class="secondary small" style="padding:12px 16px">2 photos without a location are not shown.</p></div><div class="bottomBar"><gl-button full ${sel.length ? '' : 'disabled'} label="${sel.length ? `Create with ${sel.length} photos` : 'Choose photos'}"></gl-button></div><gl-ad format="banner"></gl-ad></main>`;
+definePage({ states: { default: () => page([]), selected: () => page([0, 1, 2, 4, 5]) } });
+</script>
+</body></html>

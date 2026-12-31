@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../_shared/tokens.css"><link rel="stylesheet" href="../_shared/components.css"><link rel="stylesheet" href="../_shared/stamp.css">
+<script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
+
+<title>Reports</title>
+<style>.rep{display:flex;gap:16px;align-items:center;width:calc(100% - 32px);margin:0 16px 12px;padding:16px;background:var(--surface);border:1px solid var(--outline);border-radius:16px}.rep .pic{width:72px;height:72px;border-radius:14px;background:var(--proBg);color:var(--primary);display:grid;place-items:center;flex:none}.rep h2{font-size:17px;font-weight:600}</style></head><body><script>
+const R = [['pdf', 'Photo report', 'Up to 25 photos on tidy pages. Save as an image or PDF.'], ['compare', 'Before and after', 'Put two photos side by side to show what changed.'], ['route', 'KMZ report', 'Open your photos as places in map apps such as Google Earth.']];
+const page = ad => `<main class="screen"><gl-status></gl-status><gl-app-bar title="Reports" actions="history:Finished reports"></gl-app-bar><div class="scroll" style="padding-top:8px">${R.map(([i, t, d], n) => `<button class="rep"><span class="pic">${icon(i, 34)}</span><span class="grow"><h2>${t}</h2><span class="secondary small">${d}</span></span><span class="secondary flipRtl">${icon('next', 18)}</span></button>${ad && n === 0 ? '<div style="margin-bottom:12px"><gl-ad format="native"></gl-ad></div>' : ''}`).join('')}</div></main>`;
+definePage({ states: { default: () => page(false), with_ad: () => page(true) } });
+</script>
+</body></html>
