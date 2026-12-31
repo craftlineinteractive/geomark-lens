@@ -14,17 +14,21 @@ const pngSize = rel => {
 
 test('manifest matches the spec', () => {
   assert.equal(screens.length, 40);
-  assert.equal(screens.flatMap(s => s.states).length, 125);
+  assert.equal(screens.flatMap(s => s.states).length, 129);
 });
 test('the mockups folder holds only PNG images', () => {
   const others = readdirSync(OUT, { recursive: true, withFileTypes: true }).filter(e => e.isFile() && !e.name.endsWith('.png'));
   assert.deepEqual(others.map(e => join(e.parentPath, e.name).slice(OUT.length + 1)), []);
 });
 test('contact sheet lists every image and loads them', async () => {
-  for (const theme of ['light', 'dark']) assert.deepEqual(await evaluate('contact_sheet', theme, 'default', 'glSheet()'), { images: 125, broken: [] });
+  for (const theme of ['light', 'dark']) assert.deepEqual(await evaluate('contact_sheet', theme, 'default', 'glSheet()'), { images: 129, broken: [] });
 });
 test('unknown state fails', async () => {
   await assert.rejects(renderOne('splash', 'light', 'nope'), /unknown state: nope/);
+});
+test('missing icon or stamp inside a component fails', async () => {
+  await assert.rejects(renderOne('_fixture_missing_icon', 'light', 'default'), /icon not found: not_an_icon/);
+  await assert.rejects(renderOne('_fixture_missing_icon', 'light', 'stamp'), /unknown stamp: not_a_stamp/);
 });
 test('missing font fails', async () => {
   await assert.rejects(renderOne('_fixture_missing_font', 'light', 'default'), /font not loaded/);
@@ -59,9 +63,48 @@ if (want('stamps')) test('stamps: 7 templates x 5 data sets', async t => {
   for (const r of res) await t.test(r.name, () => assert.deepEqual(r.issues, []));
 });
 
-if (want('language')) test('language: Arabic mirrors the page and keeps coordinates left to right', async () => {
-  const r = await evaluate('language', 'light', 'rtl', "({ dir: getComputedStyle(document.body).direction, back: document.querySelector('[aria-label=Back]').getBoundingClientRect().left > innerWidth / 2, coords: getComputedStyle(document.querySelector('[data-coordinates]')).direction })");
-  assert.deepEqual(r, { dir: 'rtl', back: true, coords: 'ltr' });
+if (want('language')) test('language: Arabic mirrors the page and holds only languages', async () => {
+  const r = await evaluate('language', 'light', 'rtl', "({ dir: getComputedStyle(document.body).direction, back: document.querySelector('[aria-label=Back]').getBoundingClientRect().left > innerWidth / 2, rows: document.querySelectorAll('gl-row').length })");
+  assert.deepEqual(r, { dir: 'rtl', back: true, rows: 21 });
+});
+for (const [id, state, count] of [['camera', 'default', 1], ['camera', 'offline', 1], ['stamp_options', 'coordinates', 7], ['address_editor', 'default', 1]]) if (want(id))
+  test(`right to left: coordinates keep their order on ${id}/${state}`, async () => {
+    const r = await evaluate(id, 'light', state, "(document.documentElement.dir = 'rtl', glCoordinateOrder())");
+    assert.equal(r.length, count);
+    assert.deepEqual(r.filter(x => !x[1]), []);
+  });
+
+const labels = (id, state, sel = '.scroll .label') => evaluate(id, 'light', state, `[...document.querySelectorAll('${sel}')].map(e => e.textContent)`);
+for (const [id, state, need] of [['template_editor', 'business', ['Brand details']], ['template_editor', 'bearing', ['Bearing', 'Orientation label', 'Air quality']], ['stamp_options', 'tag', ['Reporting tag']]]) if (want(id))
+  test(`editor fields: ${id}/${state}`, async () => {
+    const got = await labels(id, state);
+    assert.deepEqual(need.filter(n => !got.includes(n)), []);
+  });
+if (want('template_editor')) test('editor: the map is on only when the stamp shows one', async () => {
+  for (const st of ['default', 'business', 'bearing']) assert.equal(await evaluate('template_editor', 'light', st, "document.querySelector('gl-row[label=Map]').getAttribute('check') === 'on' === !!document.querySelector('gl-stamp img')"), true, st);
+});
+if (want('stamp_options')) test('date sheet: 24 presets and the builder', async () => {
+  const got = await labels('stamp_options', 'date_time', '.sheet .label');
+  assert.equal(new Set(got).size, 25);
+  assert.equal(got.at(-1), 'Build your own');
+});
+for (const id of ['saved_addresses', 'notes']) if (want(id)) test(`${id}: every saved entry can be edited and deleted`, async () => {
+  assert.deepEqual(await evaluate(id, 'light', 'row_menu', "[...document.querySelectorAll('.menu .label')].map(e => e.textContent)"), ['Edit', 'Delete']);
+  assert.equal(await evaluate(id, 'light', 'default', "document.querySelectorAll('gl-row[more]').length === document.querySelectorAll('[data-saved] gl-row').length && document.querySelectorAll('gl-row[more]').length > 0"), true);
+});
+if (want('before_after')) test('before and after: Preview needs both photos in every group', async () => {
+  assert.equal((await evaluate('before_after', 'light', 'filled', "document.querySelector('.pair').closest('.scroll').textContent")).includes('Add photo'), false);
+});
+if (want('file_name')) test('file name: nothing Pro is switched on for a free user', async () => {
+  for (const st of ['default', 'expanded']) assert.deepEqual(await evaluate('file_name', 'light', st, "[...document.querySelectorAll('gl-row[pro][check=on]')].map(e => e.getAttribute('label'))"), []);
+});
+if (want('media_viewer')) test('viewer: a video is shown at 16:9', async () => {
+  const r = await evaluate('media_viewer', 'light', 'video', "(b => b.width / b.height)(document.querySelector('.ph').getBoundingClientRect())");
+  assert.ok(Math.abs(r - 9 / 16) < .01, `ratio ${r}`);
+});
+if (want('legal')) test('privacy policy names every service', async () => {
+  const t = await evaluate('legal', 'light', 'default', 'document.body.innerText');
+  assert.deepEqual(['AdMob', 'Geoapify', 'OpenWeather', 'Cloudflare'].filter(n => !t.includes(n)), []);
 });
 
 if (want('camera')) {

@@ -18,9 +18,9 @@
   def('gl-row', ({ a, has, inner }) => {
     const tick = v => `<span class="tick ${v}">${v === 'on' ? icon('check', 16) : v === 'locked' ? icon('lock', 13) : ''}</span>`;
     return `<button class="glRow ${has('danger') ? 'danger' : ''}">${has('drag') ? icon('drag', 20) : ''}${has('check') ? tick(a('check')) : ''}${a('icon') ? icon(a('icon')) : ''}<span class="grow"><span class="label">${esc(a('label'))}</span>${
-      a('note') ? `<br><span class="note">${esc(a('note'))}</span>` : ''}</span>${inner}${has('pro') ? '<span class="pro">Pro</span>' : ''}${
+      a('note') ? `<br><span class="note ${/^10[.°0].*20/.test(a('note')) ? 'ltr' : ''}">${esc(a('note'))}</span>` : ''}</span>${inner}${has('pro') ? '<span class="pro">Pro</span>' : ''}${
       a('value') ? `<span class="value ellipsis">${esc(a('value'))}</span>` : ''}${has('switch') ? `<span class="switch ${a('switch')}"></span>` : ''}${has('radio') ? tick(a('radio')) : ''}${
-      has('arrow') ? `<span class="flipRtl secondary">${icon('next', 18)}</span>` : ''}${has('expand') ? `<span class="secondary">${icon(a('expand') || 'down', 20)}</span>` : ''}</button>`;
+      has('arrow') ? `<span class="flipRtl secondary">${icon('next', 18)}</span>` : ''}${has('expand') ? `<span class="secondary">${icon(a('expand') || 'down', 20)}</span>` : ''}</button>${has('more') ? iconButton('more', `Options for ${a('label')}`) : ''}`;
   });
   def('gl-chip', ({ a, has }) => `<button class="chip ${has('selected') ? 'on' : ''}"><span>${a('icon') ? icon(a('icon'), 18) : ''}${esc(a('label'))}</span></button>`);
   def('gl-button', ({ a, has }) => `<button class="btn ${a('kind') ?? 'primary'} ${has('full') ? 'full' : ''} ${has('disabled') ? 'off' : ''}">${a('icon') ? icon(a('icon'), 20) : ''}${esc(a('label'))}</button>`);
@@ -34,6 +34,8 @@
   window.keyboard = () => `<div class="keyboard" data-decor aria-hidden="true">${['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map(r => `<div>${[...r].map(c => `<i>${c}</i>`).join('')}</div>`).join('')}<div><i class="mid">123</i><i class="wide">space</i><i class="mid">Done</i></div></div>`;
   window.swatches = (list, on = 0) => list.map((c, i) => `<button class="swatchTap ${i === on ? 'on' : ''}" aria-label="Colour ${c}"><span class="swatch" style="background:${c}"></span></button>`).join('');
   window.radios = (list, on = 0) => list.map((l, i) => { const [a, n] = [].concat(l); return `<gl-row label="${a}" ${n ? `note="${n}"` : ''} radio="${i === on ? 'on' : ''}"></gl-row>`; }).join('');
+  // The menu behind a row's three dots.
+  window.rowMenu = top => `<div class="scrim" style="background:rgba(6,12,10,.3)"></div><div class="menu" style="top:${top}px;inset-inline-end:28px"><gl-row icon="edit" label="Edit"></gl-row><gl-row icon="trash" label="Delete" danger></gl-row></div>`;
   window.plansSheet = (title, body) => `<gl-sheet title="${title}"><p class="secondary" style="padding:0 20px 16px">${body}</p><div class="pad stack" style="padding-bottom:0"><gl-button full label="See the plans"></gl-button><gl-button full kind="text" label="Not now"></gl-button></div></gl-sheet>`;
 })();
 (() => {

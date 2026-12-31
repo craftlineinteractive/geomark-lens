@@ -1,4 +1,6 @@
 // Original line icons on a 24 grid. icon('back') returns an <svg>.
+// The browser hides an error thrown while a component is drawn, so it is kept here and page.js stops the render.
+window.glFail = message => { window.glError ??= message; return new Error(message); };
 (() => {
   const P = {
     back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', down: 'M5 9l7 7 7-7', up: 'M5 15l7-7 7 7', close: 'M6 6l12 12M18 6L6 18', check: 'M5 12.5l4.5 4.5L19 7.5',
@@ -25,7 +27,7 @@
     download: 'M12 4v11M8 11.500l4 4 4-4M5 19.500h14', eye: 'M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', expand: 'M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6',
   };
   window.icon = (name, size = 24) => {
-    if (!P[name]) throw new Error(`icon not found: ${name}`);
+    if (!P[name]) throw glFail(`icon not found: ${name}`);
     return `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${name === 'more' ? 3 : 1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[name]}"/></svg>`;
   };
   window.iconNames = Object.keys(P);

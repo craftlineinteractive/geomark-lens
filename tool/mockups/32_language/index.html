@@ -6,7 +6,7 @@
 <title>Language</title>
 </head><body><script>
 const L = [['English', 'English'], ['हिन्दी', 'Hindi'], ['ಕನ್ನಡ', 'Kannada'], ['தமிழ்', 'Tamil'], ['मराठी', 'Marathi'], ['ગુજરાતી', 'Gujarati'], ['বাংলা', 'Bengali'], ['العربية', 'Arabic'], ['Bahasa Indonesia', 'Indonesian'], ['Bahasa Melayu', 'Malay'], ['简体中文', 'Chinese (Simplified)'], ['Deutsch', 'German'], ['Español', 'Spanish'], ['Français', 'French'], ['Italiano', 'Italian'], ['日本語', 'Japanese'], ['한국어', 'Korean'], ['Português', 'Portuguese'], ['Русский', 'Russian'], ['ไทย', 'Thai'], ['Tiếng Việt', 'Vietnamese']];
-const page = (title, on, sample) => `<main class="screen"><gl-status></gl-status><gl-app-bar title="${title}"></gl-app-bar><div class="scroll">${sample ?? ''}<div class="card" style="margin-top:8px">${radios(L, on)}</div><div style="height:24px"></div></div><div style="padding:12px 0 20px"><gl-ad format="native"></gl-ad></div></main>`;
-definePage({ states: { default: () => page('Language', 0), rtl: () => { document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; return page('اللغة', 7, '<div class="card" style="margin-top:8px"><gl-row label="الإحداثيات" arrow><span class="ltr secondary" data-coordinates>10.000000°, 20.000000°</span></gl-row></div>'); } } });
+const page = (title, on) => `<main class="screen"><gl-status></gl-status><gl-app-bar title="${title}"></gl-app-bar><div class="scroll"><div class="card" style="margin-top:8px">${radios(L, on)}</div><div style="height:24px"></div></div><div style="padding:12px 0 20px"><gl-ad format="native"></gl-ad></div></main>`;
+definePage({ states: { default: () => page('Language', 0), rtl: () => { document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; return page('اللغة', 7); } } });
 </script>
 </body></html>

@@ -14,7 +14,7 @@ export const only = (process.argv.find(a => a.startsWith('--only=')) ?? '--only=
 
 const CHROME = process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const WIDTH = 412, HEIGHT = 915, SCALE = 2;
-const EXTRA = { contact_sheet: '.', components: '00_components', stamps: '00_stamps', _fixture_missing_font: '_tools/fixtures/missing_font' };
+const EXTRA = { contact_sheet: '.', components: '00_components', stamps: '00_stamps', _fixture_missing_icon: '_tools/fixtures/missing_icon', _fixture_missing_font: '_tools/fixtures/missing_font' };
 const folderOf = id => {
   const s = screens.find(s => s.id === id);
   return s ? `${s.no}_${s.id}` : EXTRA[id];

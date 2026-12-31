@@ -4,5 +4,5 @@
 <script src="../_shared/icons.js"></script><script src="../_shared/components.js"></script><script src="../_shared/stamp.js"></script><script src="../_shared/page.js"></script>
 <script src="../_shared/editor.js"></script>
 <title>Template editor</title>
-</head><body><script>definePage({ states: { default: () => editorScreen(), style_section: () => editorScreen({ atStyle: true }) } });</script>
+</head><body><script>definePage({ states: { default: () => editorScreen(), business: () => editorScreen({ stamp: 'business' }), bearing: () => editorScreen({ stamp: 'bearing' }), style_section: () => editorScreen({ atStyle: true }) } });</script>
 </body></html>

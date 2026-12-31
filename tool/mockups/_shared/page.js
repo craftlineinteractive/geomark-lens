@@ -4,6 +4,8 @@
   const root = document.documentElement;
   root.dataset.theme = q.get('theme') === 'dark' ? 'dark' : 'light';
 
+  addEventListener('error', e => { window.glError ??= e.message; });
+
   window.definePage = async ({ states, always = '' }) => {
     try {
       const state = q.get('state') ?? 'default';
@@ -17,6 +19,7 @@
       }
       await Promise.all([...document.images].map(i => i.decode().catch(() => { throw new Error(`image not loaded: ${i.src}`); })));
       for (const s of document.querySelectorAll('[data-scroll-to]')) s.scrollIntoView({ block: s.dataset.scrollTo });
+      if (window.glError) throw new Error(window.glError);
       void document.body.offsetHeight; // settle layout; animation frames never fire in a background tab
       root.dataset.ready = 'true';
     } catch (e) { root.dataset.error = e.message; }
@@ -59,6 +62,8 @@
       b = new DOMRect(b.x, b.y + spare, b.width, b.height - 2 * spare);
       const clip = el.closest('.c1,.c2,.c3')?.getBoundingClientRect() ?? (cs.textOverflow === 'ellipsis' ? box : null);
       if (clip) b = new DOMRect(b.x, b.y, Math.min(b.width, clip.right - b.x), Math.min(b.height, clip.bottom - b.y));
+      const list = el.closest('.scroll')?.getBoundingClientRect(); // a row half scrolled away ends at the edge of its list
+      if (list) b = new DOMRect(b.x, Math.max(b.y, list.top), b.width, Math.min(b.bottom, list.bottom) - Math.max(b.y, list.top));
       if (b.width > 0 && b.height > 1) out.push({ el, b, cs, text: n.data.trim().slice(0, 40), clamp: !!clip });
     }
     return out;
@@ -91,6 +96,12 @@
     overlaps(seen, issues);
     for (const t of seen) for (const k of t.el.closest('button')?.querySelectorAll('.tick,.switch') ?? []) if (!k.contains(t.el)) overlaps([t, { b: k.getBoundingClientRect(), text: 'its circle or switch' }], issues);
     overlaps([...document.querySelectorAll('gl-stamp')].map(s => ({ b: s.getBoundingClientRect(), text: `stamp ${s.getAttribute('template')}` })), issues);
+    // A wrong tap on an ad is easy when it sits next to a button that is always there.
+    if (!document.querySelector('.scrim')) for (const ad of document.querySelectorAll('.ad')) for (const b of document.querySelectorAll('button')) {
+      if (b.closest('.scroll') || ad.closest('.scroll')) continue;
+      const a = ad.getBoundingClientRect(), r = b.getBoundingClientRect(), gap = Math.max(a.top - r.bottom, r.top - a.bottom);
+      if (gap < 23.5) issues.push(`ad ${gap.toFixed(0)} from button: ${b.ariaLabel ?? b.textContent.trim().slice(0, 30)}`);
+    }
     for (const b of document.querySelectorAll('button,[data-tap]')) {
       const r = b.getBoundingClientRect();
       if (r.width < 47.5 || r.height < 47.5) issues.push(`tap target ${r.width.toFixed(0)}x${r.height.toFixed(0)}: ${b.ariaLabel ?? b.textContent.trim().slice(0, 30)}`);
@@ -114,6 +125,17 @@
       if (box && !el.closest('gl-stamp,.hscroll') && (b.left < box.left - 1 || b.right > box.right + 1 || b.top < box.top - 1 || b.bottom > box.bottom + 1)) issues.push(`text leaves its box: "${text}"`);
     }
     return issues;
+  };
+
+  // True for each coordinate pair when the latitude is drawn to the left of the longitude.
+  window.glCoordinateOrder = () => {
+    const out = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode());) {
+      if (!/^10[.°0].*20/.test(n.data) || n.parentElement.closest('script')) continue;
+      const at = i => { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); return r.getBoundingClientRect().left; };
+      out.push([n.data, at(0) < at(n.data.lastIndexOf('20'))]);
+    }
+    return out;
   };
 
   window.glStampAudit = () => [...document.querySelectorAll('gl-stamp')].map(s => {

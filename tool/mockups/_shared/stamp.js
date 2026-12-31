@@ -60,7 +60,7 @@
     attributeChangedCallback() { if (this.isConnected) this.draw(); }
     draw() {
       const t = this.getAttribute('template') ?? 'surveyCard', d = DATA[this.getAttribute('data') ?? 'full'];
-      if (!T[t] || !d) throw new Error(`unknown stamp: ${t}/${this.getAttribute('data')}`);
+      if (!T[t] || !d) throw glFail(`unknown stamp: ${t}/${this.getAttribute('data')}`);
       const zoom = { extraSmall: .78, small: .88, medium: 1, large: 1.12 }[this.getAttribute('size') ?? 'medium'];
       this.innerHTML = `<div class="st ${t}" style="zoom:${zoom}">${T[t](d, this.getAttribute('logo') !== 'off')}</div>`;
     }

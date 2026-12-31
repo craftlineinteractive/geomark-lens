@@ -8,7 +8,7 @@
 const part = (l, on, x = '') => `<gl-row drag label="${l}" check="${on}" ${x} expand></gl-row>`;
 const page = ({ open, extra = '' } = {}) => `<main class="screen"><gl-status></gl-status><gl-app-bar title="File name"></gl-app-bar><div class="name"><span class="secondary small">Next photo</span><br><b dir="ltr">20261231_103000_${open ? '0042_' : ''}GeomarkLens.jpg</b></div><div class="scroll"><div class="section">Parts, in order</div><div class="card">
 ${part('Date and time', 'locked', 'note="Always on"')}<gl-row drag label="Sequence number" check="${open ? 'on' : ''}" expand="${open ? 'up' : 'down'}"></gl-row>${open ? '<div class="sub"><div class="row"><gl-field class="grow" label="Start from" value="42"></gl-field><gl-field class="grow" label="Digits" value="4"></gl-field></div></div>' : ''}
-${part('Custom name 1', 'on', 'pro')}${part('Custom name 2', '', 'pro')}${part('Custom name 3', '', 'pro')}${part('Address', '', 'pro')}${part('Coordinates', '', 'pro')}${part('Plus code', '')}${part('Time zone', '')}${part('Note', '', 'pro')}</div>
+${part('App name', 'on', 'note="GeomarkLens"')}${part('Custom name 1', '', 'pro')}${part('Custom name 2', '', 'pro')}${part('Custom name 3', '', 'pro')}${part('Address', '', 'pro')}${part('Coordinates', '', 'pro')}${part('Plus code', '')}${part('Time zone', '')}${part('Note', '', 'pro')}</div>
 <p class="secondary small" style="padding:12px 20px 24px">Hold and drag a part to change the order.</p></div><gl-ad format="banner"></gl-ad>${extra}</main>`;
 definePage({ states: { default: () => page(), expanded: () => page({ open: true }), locked: () => page({ extra: plansSheet('Name files your way', 'Your own words, the address, coordinates and notes in file names come with Economical and Premium.') }) } });
 </script>

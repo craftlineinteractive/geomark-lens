@@ -66,13 +66,13 @@ Original design direction: a surveyor's field notebook. Calm neutral surfaces, o
 | 08 | `color_picker` | Square, hue, opacity, HEX, swatches | locked |
 | 09 | `file_name` | Ordered name parts with a live preview | expanded, locked |
 | 10 | `templates` | Template list | with_ad |
-| 11 | `template_editor` | Live preview, fields, style | style_section |
+| 11 | `template_editor` | Live preview, the fields of the chosen template, style | style_section, business, bearing |
 | 12 | `stamp_options` | One sheet component for every field and style option | address_parts, coordinates, plus_code, date_time, time_zone, units, numbering, person, contact, logo, font, size, position, map_scale, tag |
 | 13 | `date_format_builder` | Build a custom date and time format | |
-| 14 | `notes` | Saved notes and "ask before capture" switch | empty, add |
+| 14 | `notes` | Saved notes and "ask before capture" switch, edit and delete | empty, add, row_menu |
 | 15 | `stamp_colors` | One colour per field plus background | locked |
 | 16 | `brand_details` | Logo, name, tagline, services, contact, website | |
-| 17 | `saved_addresses` | Detected and saved addresses, import, export | empty, menu |
+| 17 | `saved_addresses` | Detected and saved addresses, edit, delete, import, export | empty, menu, row_menu |
 | 18 | `address_editor` | Map pin, search, address, radius 25 to 1000 m | offline, unsaved |
 | 19 | `photo_map` | Photos as clustered pins | empty, offline, map_style |
 | 20 | `cluster_photos` | Photos at one pin | |
@@ -154,7 +154,7 @@ Seven original layouts, drawn by one painter.
 - Style: font (10 open-licence fonts), colour per field, size (4), position top/bottom, map side, map scale 50 to 150%.
 - A missing value hides its row. It never shows 0 or a dash.
 - Reporting tags: Arrived, Leaving, Shift start, Shift end, Inspection, Installation, Repair, Delivery, plus the user's own.
-- Defaults: Survey Card, map on (left, 100%), full address, date and time, time zone `GMT +HH:MM`, coordinates in decimal degrees, medium size, bottom.
+- Defaults: Survey Card, map on (right, 100%), full address, date and time, time zone `GMT +HH:MM`, coordinates in decimal degrees, medium size, bottom.
 - Coordinates use Western digits in every language.
 
 ## 6. Settings

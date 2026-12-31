@@ -59,3 +59,4 @@
 .bearing .head b { font-size: 24px; font-weight: 700; line-height: 1.1; display: block; }
 .bearing .place { text-align: center; margin: 6px 0; }
 .bearing .foot { margin-top: 8px; }
+[dir="rtl"] .st .num { text-align: right; }
