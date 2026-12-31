@@ -80,7 +80,7 @@
       return !top || top === t.el || t.el.contains(top) || top.contains(t.el);
     });
     for (const t of seen) {
-      if (t.b.left < 0 || t.b.right > innerWidth + .5) issues.push(`off screen: "${t.text}"`);
+      if (!t.el.closest('.hscroll') && (t.b.left < 0 || t.b.right > innerWidth + .5)) issues.push(`off screen: "${t.text}"`);
       if (!t.clamp && t.el.scrollWidth > t.el.clientWidth + 1 && getComputedStyle(t.el).display !== 'inline') issues.push(`clipped: "${t.text}"`);
       const c = rgba(t.cs.color), bg = backdrop(t.el), size = parseFloat(t.cs.fontSize);
       const need = size >= 24 || (size >= 18.66 && +t.cs.fontWeight >= 700) ? 3 : 4.5;
@@ -89,12 +89,29 @@
       if (size < 10.5) issues.push(`text too small (${size}): "${t.text}"`);
     }
     overlaps(seen, issues);
+    for (const t of seen) for (const k of t.el.closest('button')?.querySelectorAll('.tick,.switch') ?? []) if (!k.contains(t.el)) overlaps([t, { b: k.getBoundingClientRect(), text: 'its circle or switch' }], issues);
     overlaps([...document.querySelectorAll('gl-stamp')].map(s => ({ b: s.getBoundingClientRect(), text: `stamp ${s.getAttribute('template')}` })), issues);
     for (const b of document.querySelectorAll('button,[data-tap]')) {
       const r = b.getBoundingClientRect();
       if (r.width < 47.5 || r.height < 47.5) issues.push(`tap target ${r.width.toFixed(0)}x${r.height.toFixed(0)}: ${b.ariaLabel ?? b.textContent.trim().slice(0, 30)}`);
       if (!b.closest('.scroll,.hscroll') && (r.top < 0 || r.left < 0 || r.bottom > innerHeight + 1 || r.right > innerWidth + 1)) issues.push(`control off screen: ${b.ariaLabel ?? b.textContent.trim().slice(0, 30)}`);
       if (!b.ariaLabel && !b.textContent.trim()) issues.push('button without a label');
+    }
+    return issues;
+  };
+
+  // Text at 130%, as when a person turns up the phone's text size. The stamp, the report page and the phone's own keyboard and status bar do not follow that setting.
+  window.glFit = () => {
+    const els = [...document.body.querySelectorAll('*')].filter(e => !e.closest('gl-stamp,.paper,.keyboard,gl-status,svg,script,style,[data-decor]'));
+    const sizes = els.map(e => parseFloat(getComputedStyle(e).fontSize));
+    els.forEach((e, i) => { e.style.fontSize = `${sizes[i] * 1.3}px`; });
+    for (const s of document.querySelectorAll('[data-scroll-to]')) s.scrollIntoView({ block: s.dataset.scrollTo });
+    const issues = glAudit().filter(i => !/^(contrast|text too small)/.test(i));
+    if (root.scrollWidth > innerWidth) issues.push(`page scrolls sideways: ${root.scrollWidth}`);
+    for (const e of document.querySelectorAll('.scroll')) if (e.scrollWidth > e.clientWidth + 1) issues.push(`list scrolls sideways: ${e.scrollWidth} in ${e.clientWidth}`);
+    for (const { el, b, text } of texts(document.body)) {
+      const box = el.closest('button:not(.photoPin),.sheet,.dialog,.card,.field,.bar,.menu')?.getBoundingClientRect();
+      if (box && !el.closest('gl-stamp,.hscroll') && (b.left < box.left - 1 || b.right > box.right + 1 || b.top < box.top - 1 || b.bottom > box.bottom + 1)) issues.push(`text leaves its box: "${text}"`);
     }
     return issues;
   };

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Geomark Lens mockups</title>
+<link rel="stylesheet" href="_shared/tokens.css"><link rel="stylesheet" href="_shared/components.css">
+<style>
+header{position:sticky;top:0;z-index:2;background:var(--background);border-bottom:1px solid var(--outline);display:flex;align-items:center;gap:16px;padding:10px 24px}
+header h1{font-size:20px;font-weight:600;flex:1}
+section{padding:24px 24px 0}h2{font-size:17px;font-weight:600;margin-bottom:10px}
+.shots{display:flex;flex-wrap:wrap;gap:16px}.shots button{width:180px;font-size:13px;color:var(--textSecondary)}
+.shots img{width:180px;height:400px;display:block;border-radius:14px;border:1px solid var(--outline);margin-bottom:6px;background:var(--surfaceAlt)}
+dialog{border:0;padding:0;background:none;margin:auto}dialog::backdrop{background:rgba(6,12,10,.85)}dialog img{height:94vh;display:block;border-radius:20px}
+</style></head><body>
+<header><h1>Geomark Lens mockups</h1><button class="btn secondary" id="theme"></button></header><div id="all"></div>
+<dialog aria-label="Large image"><img alt=""></dialog>
+<script src="_shared/screens.js"></script><script>
+const root = document.documentElement, box = document.querySelector('dialog'), words = s => s.replaceAll('_', ' ');
+const show = theme => {
+  root.dataset.theme = theme;
+  document.querySelector('#theme').textContent = theme === 'dark' ? 'Show light' : 'Show dark';
+  document.querySelector('#all').innerHTML = SCREENS.map(s => `<section><h2>${s.no} ${words(s.id)}</h2><div class="shots">${s.states.map(st => `<button><img alt="${words(s.id)}, ${words(st)}" src="../../geomarklens_mockups/${s.no}_${s.id}/${theme}/${st}.png">${words(st)}</button>`).join('')}</div></section>`).join('');
+};
+document.querySelector('#theme').onclick = () => show(root.dataset.theme === 'dark' ? 'light' : 'dark');
+document.querySelector('#all').onclick = e => { const i = e.target.closest('button')?.querySelector('img'); if (i) { box.firstElementChild.src = i.src; box.firstElementChild.alt = i.alt; box.showModal(); } };
+box.onclick = () => box.close();
+show(new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light');
+window.glSheet = async () => {
+  const all = [...document.querySelectorAll('.shots img')];
+  const ok = await Promise.all(all.map(i => i.decode().then(() => true, () => false)));
+  return { images: all.length, broken: all.filter((_, n) => !ok[n]).map(i => i.alt) };
+};
+root.dataset.ready = 'true';
+</script></body></html>

@@ -14,7 +14,7 @@ export const only = (process.argv.find(a => a.startsWith('--only=')) ?? '--only=
 
 const CHROME = process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const WIDTH = 412, HEIGHT = 915, SCALE = 2;
-const EXTRA = { components: '00_components', stamps: '00_stamps', _fixture_missing_font: '_tools/fixtures/missing_font' };
+const EXTRA = { contact_sheet: '.', components: '00_components', stamps: '00_stamps', _fixture_missing_font: '_tools/fixtures/missing_font' };
 const folderOf = id => {
   const s = screens.find(s => s.id === id);
   return s ? `${s.no}_${s.id}` : EXTRA[id];
@@ -63,7 +63,7 @@ export async function closeBrowser() {
   try { rmSync(b.profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* temp folder */ }
 }
 
-async function withPage(id, theme, state, { full = false } = {}, use) {
+async function withPage(id, theme, state, { full = false, width = WIDTH, screenHeight = HEIGHT } = {}, use) {
   const file = join(ROOT, folderOf(id) ?? '', 'index.html');
   if (!folderOf(id) || !existsSync(file)) throw new Error(`no page for ${id}`);
   const { send } = await (browser ??= launch());
@@ -71,13 +71,13 @@ async function withPage(id, theme, state, { full = false } = {}, use) {
   try {
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
     const size = height => send('Emulation.setDeviceMetricsOverride',
-      { width: WIDTH, height, deviceScaleFactor: SCALE, mobile: false }, sessionId);
+      { width, height, deviceScaleFactor: SCALE, mobile: false }, sessionId);
     const run = async expression => {
       const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId);
       if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
       return r.result.value;
     };
-    await size(HEIGHT);
+    await size(screenHeight);
     await send('Page.navigate', { url: `${pathToFileURL(file)}?theme=${theme}&state=${state}` }, sessionId);
     const end = Date.now() + 15000;
     for (;;) {
@@ -97,10 +97,14 @@ async function withPage(id, theme, state, { full = false } = {}, use) {
 export const evaluate = (id, theme, state, expression, options) =>
   withPage(id, theme, state, options, p => p.run(expression));
 
-export const renderOne = (id, theme, state, options) => withPage(id, theme, state, options, async p =>
-  Buffer.from((await p.send('Page.captureScreenshot', { format: 'png' }, p.sessionId)).data, 'base64'));
+export const renderOne = (id, theme, state, options) => withPage(id, theme, state, options, async p => {
+  if (options?.prep) await p.run(options.prep);
+  return Buffer.from((await p.send('Page.captureScreenshot', { format: 'png' }, p.sessionId)).data, 'base64');
+});
 
 export async function renderAll(ids = []) {
+  // A page opened with a double click cannot read JSON, so the contact sheet gets the list as a script.
+  writeFileSync(join(ROOT, '_shared/screens.js'), `// Written by _tools/render.mjs from screens.json. Do not edit.\nwindow.SCREENS = ${JSON.stringify(screens)};\n`);
   const jobs = [];
   const add = (id, theme, state, full, name = state) => jobs.push(async () => {
     const inSpec = screens.some(s => s.id === id);

@@ -20,6 +20,9 @@ test('the mockups folder holds only PNG images', () => {
   const others = readdirSync(OUT, { recursive: true, withFileTypes: true }).filter(e => e.isFile() && !e.name.endsWith('.png'));
   assert.deepEqual(others.map(e => join(e.parentPath, e.name).slice(OUT.length + 1)), []);
 });
+test('contact sheet lists every image and loads them', async () => {
+  for (const theme of ['light', 'dark']) assert.deepEqual(await evaluate('contact_sheet', theme, 'default', 'glSheet()'), { images: 125, broken: [] });
+});
 test('unknown state fails', async () => {
   await assert.rejects(renderOne('splash', 'light', 'nope'), /unknown state: nope/);
 });
@@ -74,7 +77,12 @@ if (want('camera')) {
   });
 }
 
-for (const s of screens.filter(s => want(s.id)))
+// Run with --fit: every state on a small phone, 360 x 740, with the text size at 130%.
+if (process.argv.includes('--fit')) for (const s of screens.filter(s => want(s.id)))
+  for (const st of s.states) test(`fit ${s.no}_${s.id}/${st}`, async () => {
+    assert.deepEqual(await evaluate(s.id, 'light', st, 'glFit()', { width: 360, screenHeight: 740 }), []);
+  });
+else for (const s of screens.filter(s => want(s.id)))
   for (const theme of ['light', 'dark'])
     for (const st of s.states) test(`${s.no}_${s.id}/${theme}/${st}`, async () => {
       assert.deepEqual(pngSize(`${s.no}_${s.id}/${theme}/${st}.png`), [824, 1830]);

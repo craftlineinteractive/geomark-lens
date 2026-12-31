@@ -5,7 +5,10 @@ The images are in `geomarklens_mockups/`, which holds only PNG files. This folde
 ```
 node tool/mockups/_tools/render.mjs --only=camera,settings   # leave out --only for all
 node tool/mockups/_tools/check.mjs --only=camera,settings
+node tool/mockups/_tools/check.mjs --fit                      # small phone, text at 130%
 ```
+
+To see every image on one page, open `index.html` here with a double click.
 
 Needs Node 24 and Chrome. Nothing to install. Any page here also opens in a browser with a double click; add `?theme=dark&state=recording` for other versions.
 
