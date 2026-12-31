@@ -1,6 +1,6 @@
 # Geomark Lens: design spec
 
-Date: 31 Dec 2026. Status: draft for Prince's review.
+Date: 31 Dec 2026. Status: approved by Prince on 31 Dec 2026, with the recommended choices in section 11.
 
 Sources, in order of priority: Prince's request of 31 Dec 2026, then `docs/analysis/gps-map-camera-analysis.md` (the "reference app"). The reference is used for feature scope only. No name, icon, text, artwork or layout is taken from it.
 
@@ -10,7 +10,7 @@ A Flutter camera app that stamps photos and videos with place, coordinates, time
 
 - App name: Geomark Lens. Application ID: `com.geomarklens.camera` (Android and iOS).
 - Android first, Android 10 and up (minSdk 29), targetSdk 36. minSdk 29 means the app never needs a storage permission. The reference app's minimum is 32.
-- Free with ads. Two one-time lifetime purchases.
+- Free with ads. Two one-time lifetime purchases, plus an upgrade from one to the other.
 
 ### Purchases
 
@@ -20,6 +20,8 @@ A Flutter camera app that stamps photos and videos with place, coordinates, time
 | Product ID | - | `economical_lifetime` | `premium_lifetime` |
 | Premium features | No | Yes | Yes |
 | Ads | Yes | **Yes** | **No** |
+
+Upgrade: Economical owners, and only they, can buy `premium_upgrade` (₹300, one-time). Economical plus the upgrade equals Premium. The upgrade without Economical unlocks nothing.
 
 Premium features: remove the app logo from stamps, custom stamp colours, custom file-name parts (three custom names, address, coordinates, note), new folders. All templates, fields and languages are free. The app always shows the price that the store returns.
 
@@ -93,7 +95,7 @@ Original design direction: a surveyor's field notebook. Calm neutral surfaces, o
 | 37 | `faq` | Search and categories | no_results |
 | 38 | `faq_answer` | One answer | with_ad |
 | 39 | `legal` | Privacy Policy or Terms of Use | terms, offline |
-| 40 | `paywall` | Economical and Premium | economical, owned_economical, owned_premium, pending, store_error |
+| 40 | `paywall` | Economical and Premium | economical, owned_economical, economical_upgrade, owned_premium, pending, store_error |
 
 Rate App and Share App open the system's own screens. Google's review rules forbid asking for an opinion first, so there is no star sheet.
 
@@ -238,11 +240,13 @@ Google Drive sync, video tutorials, More Apps, landscape-specific layouts beyond
 
 ## 11. Decisions for Prince
 
+Prince approved the recommendations on 31 Dec 2026. The look (5) is judged on the first four mockups. The meaning of the camera indicator (7) can still be corrected.
+
 | # | Question | Recommendation |
 |---|---|---|
 | 1 | Satellite map in stamps? | Start without it on Geoapify. Google has it, but ask Google in writing first whether stamped photos are allowed |
 | 2 | How often should full-screen ads show? | Every 3 actions to start, then 2 if the AdMob account stays healthy |
-| 3 | Economical owners who later want Premium: pay ₹1299 again, or a ₹300 upgrade? | Add a ₹300 "Remove ads" upgrade. Play has no automatic upgrade for one-time products. Not in the plan until agreed |
+| 3 | Economical owners who later want Premium: pay ₹1299 again, or a ₹300 upgrade? | **Approved:** a ₹300 one-time upgrade, `premium_upgrade` |
 | 4 | Use a small server to hide API keys? | Yes. Cloudflare's free plan is likely enough at the start; check its current limits when signing up |
 | 5 | Is the field-notebook look right? | Decide on the first four mockups before the rest are drawn |
 | 6 | Include Google Drive sync? | Leave out of version 1 |
@@ -254,7 +258,7 @@ Google Drive sync, video tutorials, More Apps, landscape-specific layouts beyond
 2. Accept the Android SDK licences: `flutter doctor --android-licenses`.
 3. Optional: upgrade Flutter to 3.47 or newer. The plan works with the installed 3.44.9 by using package versions that support it.
 4. Google Play Console account. A personal account made after 13 Nov 2023 must run a closed test with 12 testers for 14 days in a row.
-5. In Play Console: a payments profile and the two products with the IDs above.
+5. In Play Console: a payments profile and the three products with the IDs above.
 6. AdMob account, app ID, one ad unit per format, a consent message, and `app-ads.txt` on a website.
 7. Geoapify, OpenWeather and Cloudflare accounts and keys.
 8. An upload signing key, kept safe outside the project.
